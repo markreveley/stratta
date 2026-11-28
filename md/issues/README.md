@@ -9,5 +9,6 @@ Defects found in Stratta's code or its documents, each with the commit it was se
 | [`2026-11-27-thread-server-terminate.md`](2026-11-27-thread-server-terminate.md) | whether a stopped thread saves and ends its session | 1 | none |
 | [`2026-11-28-code-comments.md`](2026-11-28-code-comments.md) | comments in code written before the commitment against them | 1, fixed | none |
 | [`2026-11-28-ci-first-run.md`](2026-11-28-ci-first-run.md) | what CI's first runs found: tests that need the machine's git identity (fixed); core has no lock file; three warnings from Elixir 1.20 | 3, one fixed | none |
+| [`2026-11-28-verification-design-follow-up.md`](2026-11-28-verification-design-follow-up.md) | two connectors from a formal model to Elixir that an analysis said were not found (fixed); a limit in `state.md` on what a cloud session can run (fixed); compiled Python files in git | 3, two fixed | none |
 
 Rules for this folder (what belongs here, naming, form): [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/issues/README.md).

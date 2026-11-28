@@ -1,0 +1,5 @@
+name = "twinprobe"
+defaultTargets = ["Labels"]
+
+[[lean_lib]]
+name = "Labels"

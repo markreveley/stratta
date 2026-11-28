@@ -74,25 +74,41 @@ updated: 2026-11-28
   In place: its evidence rules and the gate, in `AGENTS.md`; CI, which runs the gate;
   OpenSpec 2.2.0 initialised at the root, with its project context written and no spec
   yet. Not in place: a pinned toolchain, credo, the timeline's spec, the library, a
-  second reader. The earlier verification plan is dropped. It has not been
-  checked that a session lists OpenSpec's skills, which are in `.agents/skills/` with
-  links from `.claude/skills/`.
+  second reader. The earlier verification plan is dropped. A cloud session lists
+  OpenSpec's seven skills, which are in `.agents/skills/` with links from
+  `.claude/skills/` and are byte for byte what OpenSpec 2.2.0 writes.
 - A spike on the timeline, before the method was chosen.
-  Run, on `timeline.ex` by itself on Elixir 1.14.0: fourteen rules as generated tests,
+  Run, on `timeline.ex` by itself, on Elixir 1.14.0 and on Elixir 1.19.7 with
+  Erlang/OTP 28.5.0.9, with the same results: fourteen rules as generated tests,
   of which eleven hold and three fail; a stream of malformed events, on which the fold
   raises at three lines; and 85 seeded bugs, of which the existing tests and the
   generated ones together catch 52 of the 81 that compile. The findings are the two
   timeline issues and the ThreadServer issue in [`md/issues/`](md/issues/README.md),
   all open except the item that nothing ran the tests. The scripts are in
   `md/analysis/2026-11-27-verification-design/spike/`; `run.sh` runs them. None of it
-  has been run in a daemon or on the versions Stratta requires.
+  has been run in a daemon.
+- A spec and verification architecture is proposed, and none of it is adopted
+  ([the analysis](md/analysis/2026-11-28-spec-and-verification-architecture/spec-and-verification-architecture.md)):
+  requirements in OpenSpec, as decided; a model in Quint where order matters; Lean as
+  the proof checker behind that model; tests on the real program. Run, on `timeline.ex`
+  by itself on Elixir 1.19.7 with Erlang/OTP 28.5.0.9: a Quint model of the timeline
+  with thirteen of the spike's rules, simulated and model-checked with TLC, Apalache and
+  Veil; its traces replayed against the code through `quint_connect` and `tla_connect`,
+  with no mismatch, and with one when the model is what the rules ask for; of the 81
+  seeded bugs, the replay catches 47, and the replay, the spike's tests and the existing
+  tests together 58; one rule of a smaller model proved in Lean; and a script that
+  checks the names a requirement gives for its model rule, its Lean declaration and its
+  test. Not run: any of it against the daemon or under Mix. The files are in the
+  analysis's `trial/`. No Veil commit builds on Lean 4.34.1; Veil and Quint's Lean
+  backend build on 4.35.0.
 - PropertyDamage has been read and not run
   ([the analysis](md/analysis/2026-11-27-property-damage/property-damage.md)). Its docs
   on HexDocs describe two features its `main` has removed. Its repository runs the
   OpenSpec tool, pins Elixir 1.20.1 on Erlang/OTP 27.3.4, and ships a skill that
   interviews the user and generates a model.
 - Decisions that wait on the operator: steps 4 to 7, each with an analysis written to be
-  decided without the code; and steps 26 and 27.
+  decided without the code; steps 26 and 27; and steps 30 and 31, which rest on the
+  architecture proposal.
 - There are five design commitments. The fifth is no comments in the code. The code of
   the three apps has none: 169 comment lines were removed and their text is in
   [`md/docs/code-comments.md`](md/docs/code-comments.md). Its 87 documentation attributes
@@ -184,11 +200,17 @@ are run), which wait on its Phase 0 in step 11 and on the operator.
 - Stratta needs Elixir 1.19 and Erlang/OTP 28.
 - CI's required jobs ask for Elixir `1.19` and Erlang/OTP `28` and get the newest patch
   release of each. No exact pair is pinned.
-- A cloud session can install Elixir 1.14.0 with Erlang/OTP 25 at most and cannot reach
-  the Hex registry, so it cannot run the suite itself. It can push and then read CI's
+- A cloud session can run Elixir 1.19.7 on Erlang/OTP 28.5.0.9. OTP builds in about five
+  minutes from `otp_src_28.5.0.9.tar.gz` on its GitHub release page
+  (`apt-get install libncurses-dev libssl-dev`, then `./configure --prefix=DIR`,
+  `make -j2`, `make install`), and Elixir's `elixir-otp-28.zip`, from its GitHub release,
+  unpacks beside it. It cannot reach the Hex registry, so Mix cannot fetch there; whether
+  the three suites can be run from git checkouts of their dependencies has not been
+  tried. It can push and then read CI's
   result: GitHub's API answers there, logs included, at
-  `https://api.github.com/repos/markreveley/stratta/actions/runs`; the `gh` command does
-  not work there. `core/lib/stratta/timeline.ex` loads by
+  `https://api.github.com/repos/markreveley/stratta/actions/runs`, which `gh api` reaches
+  there; `gh` commands that are not plain REST calls, such as `gh pr list`, do not work
+  there. `core/lib/stratta/timeline.ex` loads by
   itself there beside a stand-in for `Jido.Harness.Event`; the tutorial's
   `md/docs/tutorial/scripts/check_timeline_ids.sh` does that across two lifetimes of the
   virtual machine.
@@ -200,6 +222,13 @@ are run), which wait on its Phase 0 in step 11 and on the operator.
   Its README lists the other scripts.
 - OpenSpec is a Node program: `npm install -g @fission-ai/openspec` works in a cloud
   session. Its folder is `openspec/` at the root.
+- Quint is a Node program too: `npm install @informalsystems/quint`. In a cloud session
+  give `quint run` the option `--backend typescript`, because its default simulator is
+  fetched from an address that is refused there. `quint verify` fetches Apalache from
+  GitHub, which works. Its Veil backend needs Lean 4.35.0, which `elan` cannot fetch
+  there: put the `bin` folder of Lean's GitHub release archive on `PATH`, with any
+  executable named `elan` beside it, then run `quint veil install` (about twenty
+  minutes, 2 GB under `~/.quint/veil`).
 - Elixir 1.20 needs Erlang/OTP 27 or later. Harness's CI tests Elixir 1.19 on OTP 28 and
   Elixir 1.20 on OTP 29. PropertyDamage's `main` needs Elixir 1.17 or later.
 - The app listens on `127.0.0.1:4001` (`PORT` overrides). The socket is

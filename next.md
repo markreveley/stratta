@@ -34,7 +34,11 @@ updated: 2026-11-28
    shrinks to something readable; whether the coverage reports a rule that never fired;
    how long 100 sequences take against a real Harness session. Write the answers as a new
    analysis, and say yes or no. "No, use StreamData with the spike's pattern" is a
-   possible answer. It also settles step 25. Placed second by the operator.
+   possible answer. It also settles step 25. Placed second by the operator. A figure to
+   compare it with: of 81 bugs seeded into the timeline, the spike's generated tests
+   catch 37 and a replay of a Quint model catches 47
+   ([the architecture proposal](md/analysis/2026-11-28-spec-and-verification-architecture/spec-and-verification-architecture.md),
+   section 4.5).
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations).
 3. **(agent; need)** What is left of Phase 1 of
    [`md/plans/2026-11-28-adopt-propertydamage-method/adopt-propertydamage-method.md`](md/plans/2026-11-28-adopt-propertydamage-method/adopt-propertydamage-method.md),
@@ -312,3 +316,24 @@ updated: 2026-11-28
       actions in one agent, with Lab 7's policy tests passing against it unchanged.
     - The seven diagrams scroll sideways on a narrow screen, and section 34 has no
       picture of its two graphs.
+30. **(operator; exploration)** Decide whether Stratta gets a model layer, and in which
+    tool.
+    [`md/analysis/2026-11-28-spec-and-verification-architecture/spec-and-verification-architecture.md`](md/analysis/2026-11-28-spec-and-verification-architecture/spec-and-verification-architecture.md)
+    proposes four layers: requirements in OpenSpec, as decided; a model in Quint for a
+    subsystem where order matters; Lean as the proof checker behind that model; and tests
+    on the real program. Its section 5.1 gives the choices: Quint, tried on one
+    subsystem, which the analysis recommends; no model layer, which is what is adopted
+    now; TLA+; or Veil written by hand. If Quint, say which subsystem: the timeline,
+    which the trial modelled, or requests and answers across clients, where two things
+    can happen in either order. It does not replace step 2, whose result it is meant to
+    be compared with. Numbered after the others so that no step's number changes. Nothing
+    waits on it.
+    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
+31. **(operator; exploration)** Decide who accepts a change to a requirement. Section 5.2
+    of the same analysis gives four choices: nobody, as now; the operator, for a change
+    under `openspec/specs/` only, which the analysis recommends; the operator, for every
+    change, as in beatcode-lean; or nobody, with CI listing each requirement changed
+    since he last accepted it. Anything but the first is an exception to pushing straight
+    to `main`, or a new check. Best decided together with step 6, the second reader.
+    Nothing waits on it.
+    Read first, in the tutorial: [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
