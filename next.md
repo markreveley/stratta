@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Next
@@ -23,7 +23,7 @@ updated: 2026-11-28
    Read first, in the tutorial: [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
 2. **(agent, blocked on operator; experiment)** Try PropertyDamage on the daemon and say
    whether to use it. Background:
-   [`md/analysis/2026-11-27-property-damage/property-damage.md`](md/analysis/2026-11-27-property-damage/property-damage.md),
+   [the `property-damage` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-property-damage/property-damage.md),
    section 8. It needs a session on a machine with the versions Stratta requires and
    access to Hex, the suite from step 1 passing there, and the operator present: the
    library ships a skill, `pd-model-interview`, that interviews him about how one
@@ -37,7 +37,7 @@ updated: 2026-11-28
    possible answer. It also settles step 25. Placed second by the operator. A figure to
    compare it with: of 81 bugs seeded into the timeline, the spike's generated tests
    catch 37 and a replay of a Quint model catches 47
-   ([the architecture proposal](md/analysis/2026-11-28-spec-and-verification-architecture/spec-and-verification-architecture.md),
+   ([the architecture proposal](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/stratta-spec-and-verification-architecture/spec-and-verification-architecture.md),
    section 4.5).
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations).
 3. **(agent; need)** What is left of Phase 1 of
@@ -50,24 +50,24 @@ updated: 2026-11-28
    job; `mix credo --strict`, after one run of it has been read; and `.tool-versions`,
    which waits on step 7. Phase 2 is the timeline's spec in
    `openspec/specs/timeline/spec.md`, from the fourteen rules of the spike in
-   `md/analysis/2026-11-27-verification-design/spike/`; two of its requirements wait on
+   [direction: `stratta-verification-design/spike/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/spike/); two of its requirements wait on
    steps 4 and 5. The lock file and credo change `mix.lock` files, which a cloud session
    cannot write because it cannot run Mix. It can do the rest: push, and read the run.
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
 4. **(operator; need)** Decide what a thread shows for a tool call that never finished.
-   [`md/analysis/2026-11-27-open-tool-calls/open-tool-calls.md`](md/analysis/2026-11-27-open-tool-calls/open-tool-calls.md)
+   [the `open-tool-calls` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-open-tool-calls/open-tool-calls.md)
    gives the background and three options: leave the item as the agent left it; close it
    when the turn ends and record that Stratta closed it; or store it as it is and work
    out the display. Items 1 to 4 of the fold issue wait on this.
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart).
 5. **(operator; need)** Decide whether the code that folds events may ever raise.
-   [`md/analysis/2026-11-27-malformed-events/malformed-events.md`](md/analysis/2026-11-27-malformed-events/malformed-events.md)
+   [the `malformed-events` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-malformed-events/malformed-events.md)
    gives the background and three options: leave it, so a malformed event ends the
    thread's session; make the fold accept anything and put a notice in the thread; or
    catch the error where events arrive. Item 5 of the fold issue waits on this.
    Read first, in the tutorial: [Links, monitors and letting it crash](md/docs/tutorial/source/tutorial.md#7-links-monitors-and-letting-it-crash); [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [ACP: what an agent speaks in protocol mode](md/docs/tutorial/source/tutorial.md#18-acp-what-an-agent-speaks-in-protocol-mode).
 6. **(operator; need)** Decide how a second reader sees each change.
-   [`md/analysis/2026-11-28-second-reader/second-reader.md`](md/analysis/2026-11-28-second-reader/second-reader.md)
+   [the `second-reader` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/stratta-second-reader/second-reader.md)
    says it can be automatic with nobody in the loop, and what is known about which
    model. The choices: keep pushing to `main` and review after the push; pull requests
    where CI must pass and an automated reviewer advises, which the analysis recommends;
@@ -79,7 +79,7 @@ updated: 2026-11-28
    Read first, in the tutorial: [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
 7. **(operator; experiment)** Decide whether Stratta requires Elixir 1.20, and say which
    Elixir and Erlang/OTP your machine runs.
-   [`md/analysis/2026-11-27-elixir-1-20/elixir-1-20.md`](md/analysis/2026-11-27-elixir-1-20/elixir-1-20.md)
+   [the `elixir-1-20` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-elixir-1-20/elixir-1-20.md)
    recommends yes, together with something that fails a push on a compiler warning, and
    after one compile on 1.20 has been read. Both now exist: CI treats a warning as an
    error, and runs each app on Elixir 1.20 on every push without failing the run. On
@@ -266,7 +266,7 @@ updated: 2026-11-28
 26. **(operator; experiment)** Decide whether
     [`md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md`](md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md) enters this list,
     and where. It tests your working assumption that agents are adversarial, and
-    [the analysis](md/analysis/2026-11-26-habitat-and-stratta/habitat-and-stratta.md) is its background. The options: leave it
+    [the analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-26-rex-direction-inherited-bureaucracy/outputs/stratta-habitat-and-stratta/habitat-and-stratta.md) is its background. The options: leave it
     out; add only its Phase 0, a scripted agent that misbehaves on purpose and tests that
     record which boundaries hold, with no fixes, which needs nothing and shares step 12's
     two reproductions; or add it together with Phase 0 of the thread-environments plan,
@@ -318,7 +318,7 @@ updated: 2026-11-28
       picture of its two graphs.
 30. **(operator; exploration)** Decide whether Stratta gets a model layer, and in which
     tool.
-    [`md/analysis/2026-11-28-spec-and-verification-architecture/spec-and-verification-architecture.md`](md/analysis/2026-11-28-spec-and-verification-architecture/spec-and-verification-architecture.md)
+    [the `spec-and-verification-architecture` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/stratta-spec-and-verification-architecture/spec-and-verification-architecture.md)
     proposes four layers: requirements in OpenSpec, as decided; a model in Quint for a
     subsystem where order matters; Lean as the proof checker behind that model; and tests
     on the real program. Its section 5.1 gives the choices: Quint, tried on one

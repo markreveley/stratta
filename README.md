@@ -22,7 +22,7 @@ thread at once.
 | [`gui/`](gui/) | Phoenix LiveView front end. Runs the core in the same node, so a running GUI is also the daemon. |
 | [`tui/`](tui/) | `stratta`, the terminal client: a dashboard to leave open beside your shell, a live thread viewer, a diff view, and one-shot commands. Talks to the daemon over the socket. |
 | [`openspec/`](openspec/) | What Stratta must do, as specs, and each change to it. OpenSpec's folder. |
-| [`md/`](md/README.md) | The repo's other documents: design commitments, guides, plans, analyses, issues. |
+| [`md/`](md/README.md) | The repo's other documents: design commitments, guides, plans, issues. Its analyses are in direction, linked from `md/README.md`. |
 | [`md/docs/tutorial/`](md/docs/tutorial/README.md) | A tutorial on how Stratta works, from the process up. Open its `index.html`. |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | The checks that run on every push. [`md/docs/ci.md`](md/docs/ci.md) says what they are and why. |
 | [`bin/`](bin/) | Scripts. `ci_control.sh` seeds faults on a branch to show the checks can fail. |

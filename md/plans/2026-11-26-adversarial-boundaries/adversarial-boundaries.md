@@ -24,7 +24,7 @@ into on one machine, because the analysis concludes that most boundaries cannot 
 without one.
 
 It builds no sandbox. The aspects it tests were selected from Replit's Agent Habitat
-architecture, which [Habitat and Stratta](../../analysis/2026-11-26-habitat-and-stratta/habitat-and-stratta.md) reads against
+architecture, which [Habitat and Stratta](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-26-rex-direction-inherited-bureaucracy/outputs/stratta-habitat-and-stratta/habitat-and-stratta.md) reads against
 this repository. That is a reference and not a dependency: nothing here takes anything
 of Replit's, conforms to it, or scores Stratta against its scale.
 
@@ -113,7 +113,7 @@ The selection is the drafting agent's proposal. Each line says why it was picked
 | A journal of side effects, replayed on resume | No | Stratta does not run the agent's loop. For its own side effects (ship) it may be worth a plan of its own. | |
 | Network limits, data-flow labels, supply chain | No | They belong to an environment and to the agent program. The table names their owner and stops. | Phase 0's table only |
 | Attested workload identity | No | Design commitment 2 puts identity outside Stratta. | |
-| The maturity score | No | See [the analysis](../../analysis/2026-11-26-habitat-and-stratta/habitat-and-stratta.md#cautions). | |
+| The maturity score | No | See [the analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-26-rex-direction-inherited-bureaucracy/outputs/stratta-habitat-and-stratta/habitat-and-stratta.md#cautions). | |
 
 ## Design
 

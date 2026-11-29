@@ -4,7 +4,7 @@
 |---|---|
 | What was checked | `core/test/timeline_test.exs` (10 tests) and eleven generated properties, against 85 one-change mutants of `core/lib/stratta/timeline.ex`; and the repository for anything that runs the tests |
 | Commit | `c387317` |
-| How | Run: Elixir 1.14.0 on Erlang/OTP 25, `timeline.ex` by itself. [`mutate.py`](../analysis/2026-11-27-verification-design/spike/mutate.py) makes the mutants and `run.sh CHECKOUTS mutants` runs both sets of tests against each. The result for every mutant is in [`mutation-results.tsv`](../analysis/2026-11-27-verification-design/spike/mutation-results.tsv) |
+| How | Run: Elixir 1.14.0 on Erlang/OTP 25, `timeline.ex` by itself. [`mutate.py`](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/spike/mutate.py) makes the mutants and `run.sh CHECKOUTS mutants` runs both sets of tests against each. The result for every mutant is in [`mutation-results.tsv`](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/spike/mutation-results.tsv) |
 | Rechecked | Item 1 on 2026-11-28, run: CI exists and has run. Items 2 and 3 not yet |
 | Reported | here only; no tracker entry |
 

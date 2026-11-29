@@ -5,7 +5,7 @@ kind: need
 
 # Adopt PropertyDamage's method
 
-> Status: accepted · 2026-11-28 · from [borrowing its method whole](../../analysis/2026-11-27-borrowing-property-damage/borrowing-property-damage.md) and [the wider comparison](../../analysis/2026-11-27-methods-compared/methods-compared.md)
+> Status: accepted · 2026-11-28 · from [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) and [the wider comparison](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-methods-compared/methods-compared.md)
 
 ## Summary
 
@@ -46,7 +46,7 @@ The order of the phases is the drafting agent's.
   to after it has run against the daemon. If it does not fit, PropCheck or StreamData
   takes its place and nothing else here changes.
 - **D5. The second reader.** Proposed, and the operator's to decide:
-  [a second reader](../../analysis/2026-11-28-second-reader/second-reader.md).
+  [a second reader](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/stratta-second-reader/second-reader.md).
 - **D6. What the method lacks is added only on evidence**: checks held back from the
   coding session, seeded bugs in the code, a check of the front ends, review rules read
   from the base branch.
@@ -75,7 +75,7 @@ this plan.
 ### Phase 2: the first spec
 
 `openspec/specs/timeline/spec.md`, written from the fourteen rules the spike used
-([its scripts](../../analysis/2026-11-27-verification-design/spike/)) and the operator's
+([its scripts](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/spike/)) and the operator's
 answers on open tool calls and on events the fold cannot read. Then each open item in
 [the fold issue](../../issues/2026-11-27-timeline-fold.md) is fixed as an OpenSpec
 change, with its test shown failing first.

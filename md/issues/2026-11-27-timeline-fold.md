@@ -4,7 +4,7 @@
 |---|---|
 | What was checked | `core/lib/stratta/timeline.ex`, by itself, against rules written as generated tests |
 | Commit | `c387317` |
-| How | Run: Elixir 1.14.0 on Erlang/OTP 25, beside a stand-in for `Jido.Harness.Event`, with StreamData and Jason compiled from git. The scripts are in [`spike/`](../analysis/2026-11-27-verification-design/spike/); `run.sh` runs them. Not run: the daemon, Harness, a real agent, or the versions Stratta requires |
+| How | Run: Elixir 1.14.0 on Erlang/OTP 25, beside a stand-in for `Jido.Harness.Event`, with StreamData and Jason compiled from git. The scripts are in [`spike/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/spike/); `run.sh` runs them. Not run: the daemon, Harness, a real agent, or the versions Stratta requires |
 | Rechecked | not yet |
 | Reported | here only; no tracker entry |
 
@@ -32,7 +32,7 @@ None of these has been seen in a running daemon.
 - **Location.** The three turn-end clauses of `reduce/3`, which close the turn's
   requests through `expire_pending_approvals/2` and leave its tool calls alone.
 - **Expected.** For the operator to say. The background and the options are in
-  [open tool calls](../analysis/2026-11-27-open-tool-calls/open-tool-calls.md).
+  [open tool calls](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-open-tool-calls/open-tool-calls.md).
 - **Observed.** `[message, tool call, turn completed]` leaves the tool call `pending`
   for good. Both front ends print the status word: the app in
   `gui/lib/stratta_web/components.ex` line 91, the terminal client in
@@ -76,7 +76,7 @@ None of these has been seen in a running daemon.
     (`FunctionClauseError`).
 - **Expected.** For the operator to say: whether the fold may raise at all. The
   background and the options are in
-  [events the fold cannot read](../analysis/2026-11-27-malformed-events/malformed-events.md).
+  [events the fold cannot read](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-malformed-events/malformed-events.md).
 - **Observed.** 30,000 short streams of events with payloads of the wrong shape, from
   `run.sh CHECKOUTS census`. Every raise fell on one of the three lines. The generator
   only makes the wrong shapes it was given, so other lines are not cleared.
