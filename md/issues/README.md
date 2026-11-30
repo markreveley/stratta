@@ -13,5 +13,6 @@ Defects found in Stratta's code or its documents, each with the commit it was se
 | [`2026-11-29-timeline-replay-projection.md`](2026-11-29-timeline-replay-projection.md) | replay coverage claim describes a seven-field item projection as the whole thread | 1 | none |
 | [`2026-11-29-approval-resolution-can-overwrite-final-status.md`](2026-11-29-approval-resolution-can-overwrite-final-status.md) | duplicate opposite approval resolutions can overwrite final status if accepted by the input contract | 1 | none |
 | [`2026-11-30-waiting-time-and-what-is-measured.md`](2026-11-30-waiting-time-and-what-is-measured.md) | waiting time cannot tell deciding from being away; no plan says what the decision measures are for | 2 | none |
+| [`2026-11-30-app-answer-skips-pending-check.md`](2026-11-30-app-answer-skips-pending-check.md) | the check that a request is still waiting is on the socket's path only; the app's answers skip it | 1 | none |
 
 Rules for this folder (what belongs here, naming, form): [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/issues/README.md).

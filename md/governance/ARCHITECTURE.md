@@ -71,8 +71,9 @@ until the next message.
   do anything it offers: nothing yet says who may answer what
   ([the delegated-authority plan](../plans/2026-11-25-delegated-authority/delegated-authority.md)).
 - There are two ways in. The app calls the core's modules in the same node; every other
-  client goes through `Stratta.API` over the socket. A rule placed on the operations
-  does not reach the app.
+  client goes through `Stratta.API` over the socket. The two meet in the thread's
+  process (`ThreadServer`), so a rule that must hold for every client belongs there; a
+  rule placed on the operations does not reach the app.
 - Agents run as their own CLIs under the user's own sign-in. Stratta stores no
   credentials.
 - Two contracts are read by others: the operations and the socket's frames, by `tui/`
@@ -91,8 +92,10 @@ is named.
    label stored.
 5. An answer goes to the request it names, in the thread it names, and only while that
    request is waiting. With several waiting and none named, the answer is refused, not
-   guessed. Known gap: a later answer event from the agent can overwrite one already
-   given ([the issue](../issues/2026-11-29-approval-resolution-can-overwrite-final-status.md)).
+   guessed. Known gaps: these checks are in `Stratta.API`, so the app's answers skip the
+   one on waiting ([the issue](../issues/2026-11-30-app-answer-skips-pending-check.md));
+   and a later answer event from the agent can overwrite one already given
+   ([the issue](../issues/2026-11-29-approval-resolution-can-overwrite-final-status.md)).
 6. History survives a restart: the timeline is saved at most 400 ms after a change, and
    when the thread's process ends. Not established: whether that last save runs when a
    thread is deleted or the daemon stops
