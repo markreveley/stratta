@@ -34,21 +34,16 @@ The order of the phases is the drafting agent's.
 ## Decisions
 
 Accepted decisions are in [`ARCHITECTURE.md`](../../governance/ARCHITECTURE.md#5-decisions)
-(repo-template R27). D5 stays here because it is proposed. D3 and D6 stay until the
-operator says whether each is his decision: the record does not show who made them.
+(repo-template R27). D5 stays here because it is proposed.
 
 - **D1.** Moved to [ARCHITECTURE D1](../../governance/ARCHITECTURE.md#d1-the-method-is-propertydamages-whole).
 - **D2.** Moved to [ARCHITECTURE D2](../../governance/ARCHITECTURE.md#d2-openspec-sits-at-the-root-as-the-tool-ships).
-- **D3. What plans and steps are for.** A plan in `md/plans/` and a step in `next.md` say
-  what is next and why. An OpenSpec change is how one step's behaviour is specified and
-  carried out. `state.md` and `next.md` stay the handoff.
+- **D3.** Moved to [ARCHITECTURE D5](../../governance/ARCHITECTURE.md#d5-what-plans-steps-and-spec-changes-are-for).
 - **D4.** Moved to [ARCHITECTURE D3](../../governance/ARCHITECTURE.md#d3-the-method-and-the-library-are-separate-commitments).
   Which library tests what is [ARCHITECTURE D4](../../governance/ARCHITECTURE.md#d4-generated-tests-streamdata-for-the-pure-modules-propertydamage-tried-on-the-daemon-from-a-pinned-commit).
 - **D5. The second reader.** Proposed, and the operator's to decide:
   [a second reader](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/stratta-second-reader/second-reader.md).
-- **D6. What the method lacks is added only on evidence**: checks held back from the
-  coding session, seeded bugs in the code, a check of the front ends, review rules read
-  from the base branch.
+- **D6.** Moved to [ARCHITECTURE D6](../../governance/ARCHITECTURE.md#d6-what-the-method-lacks-is-added-only-on-evidence).
 
 ## Phases
 

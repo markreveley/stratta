@@ -44,8 +44,7 @@ the operator accepts it (repo-template R27).
   would have built. It lost because it had produced nothing, while the method has
   produced a working library in the same language, with the same agent tooling, whose
   subject is verification.
-- What the assembled design has and the method lacks is added one part at a time, when
-  something shows it is needed.
+- What the assembled design has and the method lacks is D6.
 - Decided by the operator. The order of putting it in place is in
   [the adopt plan](../plans/2026-11-28-adopt-propertydamage-method/adopt-propertydamage-method.md).
 
@@ -93,3 +92,26 @@ the operator accepts it (repo-template R27).
   that runs commands in real concurrent processes. Races between a thread's process, the
   socket and subscribers are tested by neither library chosen here.
 - Superseded if step 2 says no to PropertyDamage.
+
+### D5. What plans, steps and spec changes are for
+
+*accepted · 2026-11-30 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) · thread: [2026-11-30](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-30/outputs/stratta-test-libraries/2026-11-30_stratta-test-libraries.md)*
+
+- A plan in `md/plans/` and a step in `next.md` say what is next and why.
+- An OpenSpec change is how one step's behaviour is specified and carried out.
+- `state.md` and `next.md` stay the handoff.
+- Drafted by the agent that wrote the adopt plan, with no alternatives recorded, and
+  accepted by the operator.
+
+### D6. What the method lacks is added only on evidence
+
+*accepted · 2026-11-30 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) · thread: [2026-11-30](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-30/outputs/stratta-test-libraries/2026-11-30_stratta-test-libraries.md)*
+
+- What the assembled verification design has and PropertyDamage's method lacks is added
+  one part at a time, when something shows it is needed: checks held back from the
+  coding session, seeded bugs in the code, a check of the front ends, review rules read
+  from the base branch.
+- The alternative was to build them all in from the start, as
+  [the verification plan](../plans/2026-11-27-verification/verification.md) would have.
+  It lost for the reason in D1.
+- Drafted by the agent that wrote the adopt plan and accepted by the operator.
