@@ -7,6 +7,8 @@ kind: need
 
 > Status: proposed · 2026-11-27
 
+> Open issue, read before starting this plan: [waiting time cannot tell deciding from being away, and no plan says what the decision measures are for](../../issues/2026-11-30-waiting-time-and-what-is-measured.md).
+
 ## Summary
 
 Every permission request Stratta answers is a decision: something was proposed, something
