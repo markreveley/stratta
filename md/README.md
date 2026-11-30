@@ -4,7 +4,7 @@ Stratta's documents about itself and its work: the rules its plans keep, guides 
 
 | folder | holds here |
 |---|---|
-| [`governance/`](governance/README.md) | nothing yet |
+| [`governance/`](governance/README.md) | `ARCHITECTURE.md`: what Stratta is, and the decisions accepted about how it is built |
 | [`docs/`](docs/README.md) | the design commitments, notes for the operator, the guide to the app and the terminal, the tutorial |
 | [`plans/`](plans/README.md) | one folder per plan; `next.md` says which phases are scheduled |
 | [`issues/`](issues/README.md) | defects found in the code or its documents |

@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Next
@@ -28,7 +28,11 @@ updated: 2026-11-29
    access to Hex, the suite from step 1 passing there, and the operator present: the
    library ships a skill, `pd-model-interview`, that interviews him about how one
    subsystem should behave, writes `model_spec.md` as the source of truth and generates
-   the model from it. Use it on the smallest subsystem with a rule he fears breaking.
+   the model from it. Take the library as a git dependency and the skill from the same
+   commit, both pinned as
+   [ARCHITECTURE D4](md/governance/ARCHITECTURE.md#d4-generated-tests-streamdata-for-the-pure-modules-propertydamage-tried-on-the-daemon-from-a-pinned-commit)
+   says (its `main` at `7bfa10a`): no Hex release ships the skill. Use it on the smallest
+   subsystem with a rule he fears breaking.
    Through `Stratta.API`, with the demo agent. It answers four things: whether an adapter
    inside the daemon's node works with events that arrive later; whether a failure
    shrinks to something readable; whether the coverage reports a rule that never fired;
@@ -51,7 +55,10 @@ updated: 2026-11-29
    which waits on step 7. Phase 2 is the timeline's spec in
    `openspec/specs/timeline/spec.md`, from the fourteen rules of the spike in
    [direction: `stratta-verification-design/spike/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/spike/); two of its requirements wait on
-   steps 4 and 5. The lock file and credo change `mix.lock` files, which a cloud session
+   steps 4 and 5. With it, StreamData becomes a test dependency of `core/` and the
+   spike's properties that pass come into the suite; each one that fails comes in as the
+   failing-first test of its fix
+   ([ARCHITECTURE D4](md/governance/ARCHITECTURE.md#d4-generated-tests-streamdata-for-the-pure-modules-propertydamage-tried-on-the-daemon-from-a-pinned-commit)). The lock file and credo change `mix.lock` files, which a cloud session
    cannot write because it cannot run Mix. It can do the rest: push, and read the run.
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
 4. **(operator; need)** Decide what a thread shows for a tool call that never finished.

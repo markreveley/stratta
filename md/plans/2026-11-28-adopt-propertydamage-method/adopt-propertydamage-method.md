@@ -5,7 +5,7 @@ kind: need
 
 # Adopt PropertyDamage's method
 
-> Status: accepted · 2026-11-28 · from [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) and [the wider comparison](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-methods-compared/methods-compared.md)
+> Status: accepted · 2026-11-30 · from [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) and [the wider comparison](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-methods-compared/methods-compared.md)
 
 ## Summary
 
@@ -33,18 +33,17 @@ The order of the phases is the drafting agent's.
 
 ## Decisions
 
-- **D1. The method is PropertyDamage's, whole.** Decided by the operator.
-- **D2. OpenSpec sits at the root, as the tool ships.** `openspec/` holds the specs and
-  the changes; the tool's skills are in `.agents/skills/`. It is a declared exception to
-  repo-template's rule that documents live under `md/`. Recommended by the drafting
-  agent when the operator asked; done in the same commit as this plan, and undone by
-  deleting those folders.
+Accepted decisions are in [`ARCHITECTURE.md`](../../governance/ARCHITECTURE.md#5-decisions)
+(repo-template R27). D5 stays here because it is proposed. D3 and D6 stay until the
+operator says whether each is his decision: the record does not show who made them.
+
+- **D1.** Moved to [ARCHITECTURE D1](../../governance/ARCHITECTURE.md#d1-the-method-is-propertydamages-whole).
+- **D2.** Moved to [ARCHITECTURE D2](../../governance/ARCHITECTURE.md#d2-openspec-sits-at-the-root-as-the-tool-ships).
 - **D3. What plans and steps are for.** A plan in `md/plans/` and a step in `next.md` say
   what is next and why. An OpenSpec change is how one step's behaviour is specified and
   carried out. `state.md` and `next.md` stay the handoff.
-- **D4. The method and the library are separate commitments.** The library is committed
-  to after it has run against the daemon. If it does not fit, PropCheck or StreamData
-  takes its place and nothing else here changes.
+- **D4.** Moved to [ARCHITECTURE D3](../../governance/ARCHITECTURE.md#d3-the-method-and-the-library-are-separate-commitments).
+  Which library tests what is [ARCHITECTURE D4](../../governance/ARCHITECTURE.md#d4-generated-tests-streamdata-for-the-pure-modules-propertydamage-tried-on-the-daemon-from-a-pinned-commit).
 - **D5. The second reader.** Proposed, and the operator's to decide:
   [a second reader](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/stratta-second-reader/second-reader.md).
 - **D6. What the method lacks is added only on evidence**: checks held back from the
@@ -83,8 +82,9 @@ change, with its test shown failing first.
 ### Phase 3: the library
 
 On the operator's machine, with him present: PropertyDamage through its interview skill
-on the smallest subsystem with a rule he fears breaking. It is a step in `next.md` and
-says yes or no.
+on the smallest subsystem with a rule he fears breaking, from the commit
+[ARCHITECTURE D4](../../governance/ARCHITECTURE.md#d4-generated-tests-streamdata-for-the-pure-modules-propertydamage-tried-on-the-daemon-from-a-pinned-commit)
+pins. It is a step in `next.md` and says yes or no.
 
 ### Phase 4: the second reader
 
