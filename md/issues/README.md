@@ -10,5 +10,7 @@ Defects found in Stratta's code or its documents, each with the commit it was se
 | [`2026-11-28-code-comments.md`](2026-11-28-code-comments.md) | comments in code written before the commitment against them | 1, fixed | none |
 | [`2026-11-28-ci-first-run.md`](2026-11-28-ci-first-run.md) | what CI's first runs found: tests that need the machine's git identity (fixed); core has no lock file; three warnings from Elixir 1.20 | 3, one fixed | none |
 | [`2026-11-28-verification-design-follow-up.md`](2026-11-28-verification-design-follow-up.md) | two connectors from a formal model to Elixir that an analysis said were not found (fixed); a limit in `state.md` on what a cloud session can run (fixed); compiled Python files in git | 3, two fixed | none |
+| [`2026-11-29-timeline-replay-projection.md`](2026-11-29-timeline-replay-projection.md) | replay coverage claim describes a seven-field item projection as the whole thread | 1 | none |
+| [`2026-11-29-approval-resolution-can-overwrite-final-status.md`](2026-11-29-approval-resolution-can-overwrite-final-status.md) | duplicate opposite approval resolutions can overwrite final status if accepted by the input contract | 1 | none |
 
 Rules for this folder (what belongs here, naming, form): [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/issues/README.md).
