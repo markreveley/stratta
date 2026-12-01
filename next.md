@@ -122,6 +122,7 @@ updated: 2026-11-30
    Phase 2 in particular is where step 20's claims get their grounds, so it is not
    optional to that track. Worth having alone, because "why was `2a` approved, and how
    long did it wait?" cannot be answered today.
+   Open against this plan: [waiting time cannot tell deciding from being away](md/issues/2026-11-30-waiting-time-and-what-is-measured.md). Read it before starting.
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [A decision as a record](md/docs/tutorial/source/tutorial.md#26-a-decision-as-a-record).
 10. **(agent; need)** Phases 1 and 2 of
    [`md/plans/2026-11-25-decision-telemetry/decision-telemetry.md`](md/plans/2026-11-25-decision-telemetry/decision-telemetry.md): threads, turns and tool
@@ -129,6 +130,7 @@ updated: 2026-11-30
    span and waiting time split into the agent's part and the operator's. Phase 1 needs
    nothing; Phase 2 needs step 9. Small, and it is what makes step 9 pay immediately. It
    is also the data the first graphical view in step 22 is most likely to draw.
+   Open against this plan: [waiting time cannot tell deciding from being away, and no plan says what the measures are for](md/issues/2026-11-30-waiting-time-and-what-is-measured.md). The operator decides what the measures are for before Phase 2.
     Read first, in the tutorial: [Traces and measures](md/docs/tutorial/source/tutorial.md#27-traces-and-measures).
 11. **(agent; exploration)** Phase 0 then Phase 1 of
    [`md/plans/2026-11-25-policy-as-actions/policy-as-actions.md`](md/plans/2026-11-25-policy-as-actions/policy-as-actions.md): the go/no-go on taking

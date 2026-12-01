@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # State
@@ -27,6 +27,11 @@ updated: 2026-11-29
   has no lock file, so core's tests run against a newer Jido Harness (`f810a4c`) than
   the one the app and the terminal client run core against (`891e09b`); and Elixir 1.20
   reports three warnings that 1.19 does not.
+- Open against the decision plans ([the issue](md/issues/2026-11-30-waiting-time-and-what-is-measured.md)):
+  waiting time cannot tell the operator deciding from the operator being away, and no
+  plan says what the decision measures are for. The decision-records and
+  decision-telemetry plans link to it at the top. What the measures are for is the
+  operator's to decide.
 - The rest of the newest work is plans and documents only:
   `md/docs/design-commitments.md`, `md/docs/operator.md`, the plans `composed-surfaces`,
   `choice-requests` and `per-request-context`, and a `kind` and a *Why this exists*
