@@ -23,7 +23,7 @@ Rules for any agent (Claude Code, Codex, Gemini and others) and for people. The 
 ## Working
 
 - Commit and push straight to `main`, without asking (repo-template R29).
-- Archive repo: `markreveley/direction` (repo-template R39). This repo is public, but its decisions and plans already link to analyses and threads there (R35).
+- Archive repo: `markreveley/direction` (repo-template R39). No tracked file here links there (repo-template R40): the archive repo lists the analysis, thread and claims behind each decision and plan here, and the agent that writes one adds its entry there (repo-template R41).
 - Before changing a contract, check who reads it. `Stratta.API`'s operations and the socket's JSON frames are read by `tui/` and by any other client. The files under `~/.stratta` are read by every later version of the daemon, so a stored timeline has to keep loading.
 - The gate, in each of `core/`, `gui/` and `tui/`: `mix compile --warnings-as-errors`, `MIX_ENV=test mix compile --warnings-as-errors`, `mix format --check-formatted` and `mix test`. CI runs the same four on every push to any branch ([`md/docs/ci.md`](md/docs/ci.md) says what it runs and why). Run the gate before pushing where the machine can; a session that cannot, pushes and lets CI run it. Either way, read the run for the commit you pushed, and fix a red run before anything else: a push to `main` is not stopped by one. Never pipe a gate command: a pipe hides its exit code, so a failure reads as a pass.
 - A change to `.github/workflows/ci.yml` changes `md/docs/ci.md` in the same commit, and is followed by the control: `bin/ci_control.sh seed` on a branch, whose run must fail every check, written up in `md/tested/`.

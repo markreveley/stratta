@@ -35,7 +35,7 @@ updated: 2026-11-30
 - The rest of the newest work is plans and documents only:
   `md/docs/design-commitments.md`, `md/docs/operator.md`, the plans `composed-surfaces`,
   `choice-requests` and `per-request-context`, and a `kind` and a *Why this exists*
-  section in every plan; [the `habitat-and-stratta` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-26-rex-direction-inherited-bureaucracy/outputs/stratta-habitat-and-stratta/habitat-and-stratta.md),
+  section in every plan; the `habitat-and-stratta` analysis,
   an analysis of Replit's Agent Habitat architecture against this repository, and the
   plan [`adversarial-boundaries`](md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md) that follows from it;
   and the plans [`event-log`](md/plans/2026-11-26-event-log/event-log.md) and [`graphs`](md/plans/2026-11-26-graphs/graphs.md), with
@@ -74,8 +74,8 @@ updated: 2026-11-30
 - The method for building Stratta is PropertyDamage's, whole, by the operator's decision
   ([the plan](md/plans/2026-11-28-adopt-propertydamage-method/adopt-propertydamage-method.md),
   accepted; the analyses behind it are
-  [borrowing](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md)
-  and [the comparison](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-methods-compared/methods-compared.md)).
+  borrowing (`stratta-borrowing-property-damage`)
+  and the comparison (`stratta-methods-compared`)).
   In place: its evidence rules and the gate, in `AGENTS.md`; CI, which runs the gate;
   OpenSpec 2.2.0 initialised at the root, with its project context written and no spec
   yet. Not in place: a pinned toolchain, credo, the timeline's spec, the library, a
@@ -90,10 +90,10 @@ updated: 2026-11-30
   generated ones together catch 52 of the 81 that compile. The findings are the two
   timeline issues and the ThreadServer issue in [`md/issues/`](md/issues/README.md),
   all open except the item that nothing ran the tests. The scripts are in
-  [direction: `stratta-verification-design/spike/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/spike/); `run.sh` runs them. None of it
+  the `stratta-verification-design` analysis; `run.sh` runs them. None of it
   has been run in a daemon.
 - A spec and verification architecture is proposed, and none of it is adopted
-  ([the analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/stratta-spec-and-verification-architecture/spec-and-verification-architecture.md)):
+  (the analysis, `stratta-spec-and-verification-architecture`):
   requirements in OpenSpec, as decided; a model in Quint where order matters; Lean as
   the proof checker behind that model; tests on the real program. Run, on `timeline.ex`
   by itself on Elixir 1.19.7 with Erlang/OTP 28.5.0.9: a Quint model of the timeline
@@ -107,7 +107,7 @@ updated: 2026-11-30
   analysis's `trial/`. No Veil commit builds on Lean 4.34.1; Veil and Quint's Lean
   backend build on 4.35.0.
 - PropertyDamage has been read and not run
-  ([the analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-property-damage/property-damage.md)). Its docs
+  (the analysis, `stratta-property-damage`). Its docs
   on HexDocs describe two features its `main` has removed. Its repository runs the
   OpenSpec tool, pins Elixir 1.20.1 on Erlang/OTP 27.3.4, and ships a skill that
   interviews the user and generates a model.

@@ -75,7 +75,7 @@
   steps treat a warning as an error. The third is in a test file, which those steps do
   not compile; it is printed when the tests run. All tests pass on 1.20.5: 23, 3 and 22.
 - **Why it matters.** This is the compile on 1.20 that
-  [the analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-elixir-1-20/elixir-1-20.md) asked to have read
+  the analysis (`stratta-elixir-1-20`) asked to have read
   before deciding whether Stratta requires 1.20. None of the three is a bug a user would
   meet. Each is code that does nothing, which the newer compiler can now see.
 - **Proposed.** If the operator decides for 1.20: remove the unused line, remove the

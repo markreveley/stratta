@@ -5,7 +5,7 @@ kind: experiment
 
 # Verification without reading the code
 
-> Status: dropped · 2026-11-28 · from [the verification design](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/verification-design.md)
+> Status: dropped · 2026-11-28
 
 Dropped. The operator decided on 28 November 2026 to borrow PropertyDamage's method
 whole and not to build the assembled design this plan describes. Its replacement is
@@ -51,7 +51,7 @@ The order of the phases, and every "should" below, is the drafting agent's sugge
 - `Stratta.Timeline` is a pure fold and `Stratta.API` is one command surface: the two
   shapes that generated tests need.
 - The spike's scripts, kept beside the analysis in
-  [`spike/`](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/spike/). They run on a cloud
+  `spike/` (`stratta-verification-design`). They run on a cloud
   session's Elixir 1.14 with no Mix and no Hex.
 
 ## Decisions
@@ -74,12 +74,12 @@ All proposed. None is accepted until the operator says so.
 - **D4. The builder does not grade itself.** What counts is the gate's result on a
   machine the coding session does not control. A change that weakens a check says so
   first. Where rules and held-back scenarios live waits on the operator
-  ([where rules live](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-where-rules-live/where-rules-live.md)).
+  (where rules live, `stratta-where-rules-live`).
 - **D5. PropertyDamage at layer 2 if a spike says yes**, and StreamData with the spike's
   pattern if it says no
-  ([PropertyDamage](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-property-damage/property-damage.md)).
+  (PropertyDamage, `stratta-property-damage`).
 - **D6. Require Elixir 1.20, together with the gate**
-  ([Elixir 1.20](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-elixir-1-20/elixir-1-20.md)).
+  (Elixir 1.20, `stratta-elixir-1-20`).
 
 ## Phases
 
@@ -94,8 +94,8 @@ compile on 1.20 has been read.
 
 The fourteen rules from the spike written down as the first rules file, with the
 operator's answers on
-[open tool calls](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-open-tool-calls/open-tool-calls.md) and
-[events the fold cannot read](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-malformed-events/malformed-events.md).
+open tool calls (`stratta-open-tool-calls`) and
+events the fold cannot read (`stratta-malformed-events`).
 `stream_data` as a test-only dependency, and the spike's properties moved into
 `core/test`. Each open item in the fold issue fixed with its test shown failing first.
 The seeded-bug run repeated, and each survivor either covered by a rule or recorded as

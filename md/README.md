@@ -1,6 +1,6 @@
 # md/
 
-Stratta's documents about itself and its work: the rules its plans keep, guides to the two front ends, the plans, and the defects found. What has been found by reading or running outside work against this repository, and the background to each decision the operator is asked for, are analyses: they are kept in direction, not here (repo-template R34), and are listed under [stratta in direction's manifest](https://github.com/markreveley/direction/blob/main/MANIFEST.md#stratta).
+Stratta's documents about itself and its work: the rules its plans keep, guides to the two front ends, the plans, and the defects found. What has been found by reading or running outside work against this repository, and the background to each decision the operator is asked for, are analyses: they are kept in direction, not here (repo-template R34), and are listed under stratta in direction's manifest, with the decisions and plans here that rest on them; nothing here links there (repo-template R40).
 
 | folder | holds here |
 |---|---|

@@ -5,7 +5,7 @@ kind: need
 
 # Adopt PropertyDamage's method
 
-> Status: accepted · 2026-11-30 · from [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) and [the wider comparison](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-methods-compared/methods-compared.md)
+> Status: accepted · 2026-11-30
 
 ## Summary
 
@@ -42,7 +42,7 @@ Accepted decisions are in [`ARCHITECTURE.md`](../../governance/ARCHITECTURE.md#5
 - **D4.** Moved to [ARCHITECTURE D3](../../governance/ARCHITECTURE.md#d3-the-method-and-the-library-are-separate-commitments).
   Which library tests what is [ARCHITECTURE D4](../../governance/ARCHITECTURE.md#d4-generated-tests-streamdata-for-the-pure-modules-propertydamage-tried-on-the-daemon-from-a-pinned-commit).
 - **D5. The second reader.** Proposed, and the operator's to decide:
-  [a second reader](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/stratta-second-reader/second-reader.md).
+  a second reader (`stratta-second-reader`).
 - **D6.** Moved to [ARCHITECTURE D6](../../governance/ARCHITECTURE.md#d6-what-the-method-lacks-is-added-only-on-evidence).
 
 ## Phases
@@ -69,7 +69,7 @@ this plan.
 ### Phase 2: the first spec
 
 `openspec/specs/timeline/spec.md`, written from the fourteen rules the spike used
-([its scripts](https://github.com/markreveley/direction/tree/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/spike/)) and the operator's
+(its scripts, `stratta-verification-design`) and the operator's
 answers on open tool calls and on events the fold cannot read. Then each open item in
 [the fold issue](../../issues/2026-11-27-timeline-fold.md) is fixed as an OpenSpec
 change, with its test shown failing first.

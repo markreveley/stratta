@@ -4,13 +4,13 @@
 |---|---|
 | What was checked | One row of the verification-design analysis; what a cloud session can install and run; the working tree after the tutorial's checks |
 | Commit | `903a073` |
-| How | Item 1: read on 28 November from search excerpts of two Hex pages, then run the same day: both packages compiled from git checkouts and replayed traces against `core/lib/stratta/timeline.ex` on Elixir 1.19.7 with Erlang/OTP 28.5.0.9. Item 2: run. Item 3: run. The runs are described in [the architecture proposal](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/stratta-spec-and-verification-architecture/spec-and-verification-architecture.md), section 4 |
+| How | Item 1: read on 28 November from search excerpts of two Hex pages, then run the same day: both packages compiled from git checkouts and replayed traces against `core/lib/stratta/timeline.ex` on Elixir 1.19.7 with Erlang/OTP 28.5.0.9. Item 2: run. Item 3: run. The runs are described in the architecture proposal (`stratta-spec-and-verification-architecture`), section 4 |
 | Rechecked | not yet |
 | Reported | here only; no tracker entry |
 
 ## 1. The analysis says no connector from Quint to Elixir was found; two are on Hex, and both run
 
-- **Location.** [direction: `stratta-verification-design/verification-design.md`](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-verification-design/verification-design.md), section 4, the row "A formal model (Quint, TLA+)". Seen in stratta at `903a073`, where the file was `md/analysis/2026-11-27-verification-design/verification-design.md`.
+- **Location.** the `stratta-verification-design` analysis, section 4, the row "A formal model (Quint, TLA+)". Seen in stratta at `903a073`, where the file was `md/analysis/2026-11-27-verification-design/verification-design.md`.
 - **Expected.** A row that names what exists.
 - **Observed.** The row ended: "No connector from Quint to Elixir was found." Two packages on Hex connect a formal model to Elixir code. Their repositories date from March and May 2026, months before the analysis:
   - `quint_connect`, versions 0.1.0 to 0.3.0, first committed on 12 May 2026. It has Quint write traces and replays them against a driver.
