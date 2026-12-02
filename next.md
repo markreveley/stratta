@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Next
@@ -42,7 +42,7 @@ updated: 2026-11-30
    compare it with: of 81 bugs seeded into the timeline, the spike's generated tests
    catch 37 and a replay of a Quint model catches 47
    ([the architecture proposal](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-28-spec-systems-openspec-lean/outputs/stratta-spec-and-verification-architecture/spec-and-verification-architecture.md),
-   section 4.5).
+   section 4.5). Step 32 bears on what that replay compares.
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations).
 3. **(agent; need)** What is left of Phase 1 of
    [`md/plans/2026-11-28-adopt-propertydamage-method/adopt-propertydamage-method.md`](md/plans/2026-11-28-adopt-propertydamage-method/adopt-propertydamage-method.md),
@@ -60,6 +60,7 @@ updated: 2026-11-30
    failing-first test of its fix
    ([ARCHITECTURE D4](md/governance/ARCHITECTURE.md#d4-generated-tests-streamdata-for-the-pure-modules-propertydamage-tried-on-the-daemon-from-a-pinned-commit)). The lock file and credo change `mix.lock` files, which a cloud session
    cannot write because it cannot run Mix. It can do the rest: push, and read the run.
+   Step 32 bears on the spike's rules: do it before Phase 2.
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
 4. **(operator; need)** Decide what a thread shows for a tool call that never finished.
    [the `open-tool-calls` analysis](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-open-tool-calls/open-tool-calls.md)
@@ -346,3 +347,36 @@ updated: 2026-11-30
     to `main`, or a new check. Best decided together with step 6, the second reader.
     Nothing waits on it.
     Read first, in the tutorial: [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
+32. **(agent; need)** Check the audit of the proposal review, and do the work it leaves.
+    The audit is in the archive repo, listed under stratta in its root `MANIFEST.md`
+    (2026-11-29, `stratta-beatcode-proposal-review-audit`). It found the review's main
+    findings mostly right, with a handful of factual errors and some things missed, and
+    reran the proposals' checks on Linux: nearly all reproduced, but `tla_connect`'s
+    control did not fail, and one of the spike's failing rules fails only in some runs.
+    Nobody has checked the audit, so check each finding against its source before acting
+    on it, on a model other than the audit's (Claude Opus 5.5); it suggests Claude Fable
+    5.2 at high effort. All of the work is in reach of a cloud session with push access
+    to both repos:
+    - In the archive repo: parts A and B of `review-fix-brief.md`, beside the audit. They
+      correct the review and the two proposals where they are wrong, each correction to a
+      past day with its correction line, and mark with challenge lines what reading
+      cannot settle.
+    - Here: the two issues from the review,
+      `md/issues/2026-11-29-timeline-replay-projection.md` and
+      `md/issues/2026-11-29-approval-resolution-can-overwrite-final-status.md`, take what
+      the audit reran (S4 reproduced; S5's control did not fail in two tries) and what its
+      section 6 read in Jido.Harness about when a pending approval is denied. Their
+      "Reported" lines link into the archive repo by a path that leaves this repo: remove
+      the links, since links run from the archive to this repo.
+    - Here: where the audit corrects a fact a step rests on, correct the step. Step 2's
+      replay that catches 47 compares seven fields of each item, not the whole thread. In
+      step 3's Phase 2, the spike's `restart_leaves_nothing_open` failed in 5 of 7 runs of
+      1,000, so a failing-first test drawn from it can pass by chance.
+    - Add `(operator)` steps for what the brief leaves the operator: the two readings it
+      marks with challenge lines (whether attempt 4's five findings were false positives;
+      whether the shared comparison page's acceptance sentence is wrong as a whole or only
+      in its second clause), and whether the review keeps the file name `review.md`, which
+      the archive gives its weekly reviews.
+    Best done before step 3's Phase 2 and before steps 30 and 31 are decided, since it
+    bears on all three. Numbered last so that no step's number changes.
+    Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
