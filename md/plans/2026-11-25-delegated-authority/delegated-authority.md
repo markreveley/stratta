@@ -5,7 +5,7 @@ kind: need
 
 # Authority for an answer
 
-> Status: proposed · 2026-11-27
+> Status: proposed · 2026-12-01
 
 ## Summary
 
@@ -68,6 +68,14 @@ Stratta's; identity is configured in".
 - Every answering path presents a grant: the app's session, the client's invocation, a rule
   in [policy](../2026-11-25-policy-as-actions/policy-as-actions.md), a reviewer thread. The caller checks from the
   pane-threads plan stay; a grant is a second line, not a replacement.
+- The grant is checked in the thread's process, in `ThreadServer.respond_approval/3`.
+  Every answer reaches the agent through that one function: the terminal client's by way
+  of `Stratta.API`'s `thread.approve`, the app's by calling it directly. A check in
+  `Stratta.API` would not reach the app, and a check in each front end would be one per
+  client. The rule that a request must still be waiting belongs in the same place; today
+  it is in `Stratta.API` only, so the app's answers skip it
+  ([the issue](../../issues/2026-11-30-app-answer-skips-pending-check.md),
+  [ARCHITECTURE section 4](../../governance/ARCHITECTURE.md#4-boundaries-and-invariants)).
 - The grant's id goes into the [decision record](../2026-11-25-decision-records/decision-records.md). A decision with no
   grant is a bug once this lands, and the record is where that becomes visible.
 - Issuing and revoking: `stratta grant` and `stratta revoke`, with `stratta grants`
