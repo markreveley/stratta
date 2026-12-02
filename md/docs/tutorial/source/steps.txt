@@ -7,7 +7,7 @@ adopt-method	What is left of Phase 1 of [`md/plans/2026-11-28-adopt-propertyda
 open-tool-calls	Decide what a thread shows for a tool call that never finished.
 fold-raise	Decide whether the code that folds events may ever raise.
 second-reader	Decide how a second reader sees each change.
-elixir-1-20	Decide whether Stratta requires Elixir 1.20, and say which Elixi
+elixir-1-20	Decide whether Stratta requires Elixir 1.20. Your Mac runs Elixi
 pane-threads-0	Phase 0 of [`md/plans/2026-11-25-pane-threads-via-hooks/pane-thr
 decision-records	Phases 0 to 2 of [`md/plans/2026-11-25-decision-records/decision
 telemetry	Phases 1 and 2 of [`md/plans/2026-11-25-decision-telemetry/decis

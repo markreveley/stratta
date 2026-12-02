@@ -9,25 +9,27 @@ updated: 2026-12-02
 
 1. **(operator; need)** Send the report from your first runs on your own machine,
    and in the same sitting do Phase 0 of the composed-surfaces plan, which has no code.
-   The points that are still unknown here: which agent you ran and whether a real agent
-   has been run at all; whether ctrl-c and ctrl-s behave in `stratta attach` on your
-   system; and how Rex shows a thread's status while `stratta attach` or
+   First, say whether the runs already on your Mac are yours. `~/.stratta` there holds two
+   Claude threads with replies and one demo thread, and the shell history has
+   `stratta new -a claude "say hello"`; you have said that you have not run Stratta.
+   The points that are still unknown here: whether ctrl-c and ctrl-s behave in
+   `stratta attach` on your system; and how Rex shows a thread's status while `stratta attach` or
    `stratta watch` is open, including whether the per-thread records from the dashboard
    appear as separate entries. Then the app in a terminal-browser pane
    (`terminal-browser open localhost:4001 --split right`), beside the viewer: whether the thread page streams and whether the diff panel draws.
    Write what you saw into that plan's Findings. On the same machine, run the suite and
    report the result, in `core/` and again in `tui/`: `mix deps.get && mix test`. CI runs
-   it on Linux on every push and it passes there; it has not been run on a Mac. Say
-   which Elixir and Erlang/OTP the machine has (`elixir --version`), which step 9 and
-   the pinned versions wait on.
+   it on Linux on every push and it passes there; it has not been run on a Mac.
    Read first, in the tutorial: [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
 2. **(agent; exploration)** Phase 1 of
    [`md/plans/2026-12-02-stratta-in-a-mjolnir-vm/stratta-in-a-mjolnir-vm.md`](md/plans/2026-12-02-stratta-in-a-mjolnir-vm/stratta-in-a-mjolnir-vm.md):
    build a Mjolnir VM that runs all of Stratta, test it with the demo agent, and save it
-   as a snapshot. Save the snapshot before any login. Needs a session on the operator's
-   Mac, where `mj` is signed in, and starts VMs on a shared server. Done when a second VM,
-   started from the snapshot, runs a demo thread. Step 3 needs this. It also gives a
-   machine with the versions Stratta requires.
+   as a snapshot. Read the plan's *What you need* and *Safety rules* first. Its Phase 1
+   gives the order and most of the commands; none has been run. Ask the operator for a yes
+   before starting the first VM, because the server is shared. Save the snapshot before
+   any login. Needs a session on the operator's Mac, where `mj` is signed in. Done when a
+   second VM, started from the snapshot, runs a demo thread. Step 3 needs this. It also
+   gives a machine with the versions Stratta requires.
    Read first, in the tutorial: [Files, shells, hosts and environments](md/docs/tutorial/source/tutorial.md#35-files-shells-hosts-and-environments).
 3. **(operator; exploration)** Phase 2 of the same plan: start a VM from the snapshot,
    sign in to Claude inside it, open the app through an SSH tunnel and do one real task.
@@ -99,9 +101,9 @@ updated: 2026-12-02
    CI exists now and does not block: a push to `main` lands, and the run reports a
    minute later.
    Read first, in the tutorial: [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
-9. **(operator; experiment)** Decide whether Stratta requires Elixir 1.20, and say which
-   Elixir and Erlang/OTP your machine runs.
-   the `elixir-1-20` analysis
+9. **(operator; experiment)** Decide whether Stratta requires Elixir 1.20. Your Mac
+   runs Elixir 1.20.5 on Erlang/OTP 29.
+   The `elixir-1-20` analysis
    recommends yes, together with something that fails a push on a compiler warning, and
    after one compile on 1.20 has been read. Both now exist: CI treats a warning as an
    error, and runs each app on Elixir 1.20 on every push without failing the run. On
@@ -392,5 +394,9 @@ updated: 2026-12-02
       in its second clause), and whether the review keeps the file name `review.md`, which
       the archive gives its weekly reviews.
     Best done before step 5's Phase 2 and before steps 32 and 33 are decided, since it
-    bears on all three. Numbered last so that no step's number changes.
+    bears on all three. Numbered after the others so that no step's number changes.
     Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
+35. **(operator; need)** Tell Mjolnir's maintainer two things found while reading and using
+    it. They are in `LOCAL.md` in this repository's folder on your Mac, and not here,
+    because this repository is public. Nothing waits on it. Numbered after the others so
+    that no step's number changes.

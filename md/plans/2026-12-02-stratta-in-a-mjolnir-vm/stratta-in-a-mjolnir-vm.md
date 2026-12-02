@@ -45,54 +45,110 @@ The phases and their order are the drafting agent's.
 | Stratta's app listens only on the machine it runs on, port 4001, with no login | read in Stratta at `32a35d6` |
 | Harness starts Claude through `claude-agent-acp`, version 0.70.0 | read in Harness at `891e09b` |
 
+## What you need
+
+| need | where |
+|---|---|
+| A session on the operator's Mac | a cloud session cannot do Phase 1 |
+| The `mj` command, signed in | `~/.local/bin/mj`, version 0.1.0. Check with `mj status` and `mj doctor` |
+| The operator's yes before the first VM starts | the server is shared. he chose this route and has not yet said to start a VM |
+| Private details, such as local paths | `LOCAL.md` in this repository, on the operator's Mac only |
+| How to start and use a VM | [Mjolnir: getting started](https://github.com/WorldTreeNetwork/mjolnir/blob/main/docs/guide/getting-started.md) |
+| How snapshots work | [Mjolnir: snapshots](https://github.com/WorldTreeNetwork/mjolnir/blob/main/docs/guide/snapshots.md) |
+| What is in the default image | [its build script](https://github.com/WorldTreeNetwork/mjolnir/blob/main/scripts/build-rootfs-ubuntu-24.04.sh) |
+| What Stratta requires | [`README.md`](../../../README.md), Quick start |
+| How the app is run | [`gui/README.md`](../../../gui/README.md) |
+| The versions CI uses | [`md/docs/ci.md`](../../docs/ci.md) |
+
+In the commands below, replace `VM_ID` with the id that `mj spawn` prints.
+
 ## Safety rules
 
 1. **Save the snapshot before any login.** A copy of a snapshot has every file in it,
    logins included.
-2. **Treat the VM as readable by whoever runs the server.** Use only accounts and
-   repositories where that is acceptable.
+2. **Treat the VM and its snapshots as readable by others on the server.** Use only
+   accounts and repositories where that is acceptable.
 3. **Give GitHub access to one repository only**, with a token that can be revoked.
 4. **Never open port 4001 to the network.** The app has no login. Reach it only through
    the tunnel.
 5. **Run Stratta and the agent as an ordinary user**, not as root.
-6. **Keep VM ids and server names in `LOCAL.md`.** This repository is public.
+6. **Keep VM ids, tickets and server names in `LOCAL.md`.** This repository is public. A
+   ticket is the long line `mj spawn` prints; it is a way into the VM.
+
+## Known trouble
+
+- `mj storage` printed nothing in 40 seconds. Do not use it.
+- If SSH does not work, `mj connect VM_ID` opens a root shell another way. Write in
+  Findings that SSH failed, because Phase 2 needs it.
+- `mj info VM_ID` and `mj doctor VM_ID` say what state a VM is in.
+- `mj exec` runs as root without the usual login settings, so programs may not be found.
+  Use SSH for the long installs.
 
 ## Phases
 
 ### Phase 1: build the VM and save it (agent; about half a day, a guess)
 
-Needs a session on the operator's Mac, where `mj` is signed in.
+None of these commands has been run. Where one is wrong, fix it here.
 
-1. Start a VM with 4 GB of memory: `mj spawn --base ubuntu-24.04 --memory 4096`.
-2. Make an ordinary user, `stratta`, that accepts the operator's SSH key.
-3. Install Elixir 1.19, Erlang/OTP 28, a C++ compiler, Node, `gh`, Claude Code and
-   `@agentclientprotocol/claude-agent-acp@0.70.0`.
-4. Clone Stratta and run `mix setup` in `gui/` and `tui/`.
-5. Run the gate in `core/`, `gui/` and `tui/`. Write the result in `md/tested/`.
-6. Make the app start by itself when the VM starts.
-7. Run one thread with the demo agent: send a message, approve an edit, read the diff.
-8. Check that no login is on the disk: Claude, `gh`, and private SSH keys.
-9. Delete the test thread, stop the app, and save the snapshot: `mj snapshot create`.
-10. Start a second VM from the snapshot, with 4 GB again, and repeat item 7. Then remove
-    the second VM.
+1. Ask the operator for a yes, then start a VM with 4 GB of memory:
+   `mj spawn --base ubuntu-24.04 --memory 4096`
+2. Open a root shell in it:
+   `ssh -o ProxyCommand='mj proxy VM_ID' root@mj-VM_ID`
+3. Make an ordinary user, `stratta`, that accepts the operator's SSH key:
 
-**Done when** item 10 works. Write the commands that worked into Findings, so the VM can
-be rebuilt.
+   ```sh
+   adduser --disabled-password --gecos "" stratta
+   install -d -m 700 -o stratta -g stratta /home/stratta/.ssh
+   install -m 600 -o stratta -g stratta /root/.ssh/authorized_keys /home/stratta/.ssh/
+   ```
+
+4. Install the system programs:
+   `apt-get update && apt-get install -y build-essential git python3 unzip curl gh`
+5. As `stratta`, install Erlang/OTP 28, Elixir 1.19 and Node. The image's `mise` can do
+   this. If it builds Erlang from source and that is too slow, use the ready-made builds
+   that CI uses. Write which way worked.
+6. As `stratta`, install the agent:
+   `npm install -g @anthropic-ai/claude-code @agentclientprotocol/claude-agent-acp@0.70.0`.
+   Check that 0.70.0 is still the version Harness asks for, in
+   `gui/deps/jido_harness/lib/jido_harness/adapters/claude.ex`.
+7. As `stratta`, clone `https://github.com/markreveley/stratta.git`. Run `mix setup` in
+   `core/`, `gui/` and `tui/`.
+8. Run the gate (see [`AGENTS.md`](../../../AGENTS.md), Working) in all three. Write the
+   result in [`md/tested/`](../../tested/README.md).
+9. Make the app start by itself: a systemd service that runs `mix phx.server` in `gui/`
+   as `stratta`. Its `PATH` must include Elixir, Node and `claude-agent-acp`.
+10. Run one thread with the demo agent: send a message, approve an edit, read the diff.
+    Use the tunnel from Phase 2, item 4, or the `stratta` terminal client in the VM.
+11. Delete the test thread and stop the app.
+12. Check that no login is on the disk. These should be missing, except for
+    `authorized_keys`: `~/.claude.json`, `~/.claude`, `~/.codex`, `~/.config/gh`,
+    `~/.git-credentials` and any private key in `~/.ssh`. Check for `stratta` and `root`.
+13. Save it: `mj snapshot create VM_ID stratta-base`
+14. Start a second VM from the snapshot,
+    `mj spawn --snapshot stratta-base --memory 4096`, and repeat item 10 on it. Then
+    remove that second VM with `mj kill VM_ID`. Read the id twice: `mj kill` destroys the
+    VM. Keep the first VM until the operator has finished Phase 2.
+
+**Done when** item 14 works. Write into Findings: the commands that worked, the versions
+installed, and how long it took.
 
 ### Phase 2: sign in and do one real task (operator; about an hour, a guess)
 
 1. Start a VM from the snapshot and note its id:
-   `mj spawn --snapshot SNAPSHOT --memory 4096`.
+   `mj spawn --snapshot stratta-base --memory 4096`
 2. Sign in to Claude inside it. Run `claude` and follow its prompts:
-   `ssh -t -o ProxyCommand='mj proxy VM_ID' stratta@mj-VM_ID claude`
-3. Open the tunnel and leave it running. It sends port 4002 on the Mac to port 4001 in
+   `ssh -t -o ProxyCommand='mj proxy VM_ID' stratta@mj-VM_ID`, then `claude`
+3. In the same shell, give git a name and email for commits:
+   `git config --global user.name "NAME"` and `git config --global user.email "EMAIL"`
+4. Open the tunnel and leave it running. It sends port 4002 on the Mac to port 4001 in
    the VM, so it does not clash with a Stratta on the Mac:
    `ssh -N -L 4002:127.0.0.1:4001 -o ProxyCommand='mj proxy VM_ID' stratta@mj-VM_ID`
-4. Open `http://localhost:4002`. Add a project that is inside the VM.
-5. Start a Claude thread and give it a small real task. Approve a request, read the diff
+5. Open `http://localhost:4002`. Add a project that is inside the VM. The clone of
+   Stratta is one: `/home/stratta/stratta`.
+6. Start a Claude thread and give it a small real task. Approve a request, read the diff
    and commit.
-6. Close the tunnel while the agent is working, then open it again.
-7. Restart the VM with `mj reboot VM_ID`, then send another message.
+7. Close the tunnel while the agent is working, then open it again.
+8. Restart the VM with `mj reboot VM_ID`, then send another message.
 
 Write in Findings what happened at each item, and in particular:
 
@@ -110,8 +166,8 @@ Pushing to GitHub is optional here. If tried, follow safety rule 3.
 One command starts a VM from the snapshot, waits for it, opens the tunnel and opens the
 app. A second command stops the VM and says first what would be lost.
 
-It is a script outside Stratta's code, because the code does not depend on an environment
-provider ([design commitments](../../docs/design-commitments.md), 1).
+The commands do not go in Stratta's code, because the code does not depend on an
+environment provider ([design commitments](../../docs/design-commitments.md), 1).
 
 ### Phase 4: more than one machine in one app (not designed here)
 

@@ -22,7 +22,7 @@ updated: 2026-12-02
   test passes and `core/` and `gui/` fail their compiles on one warning each. Its
   control has been run: with one fault of each kind seeded into each app, all twelve
   checks fail ([the report](md/tested/2026-11-28-0057-ci-control.md)). A failed run does
-  not stop a push to `main`. Nothing has been run on macOS.
+  not stop a push to `main`. The suite has not been run on macOS.
 - Open from CI's first runs ([the issue](md/issues/2026-11-28-ci-first-run.md)): `core/`
   has no lock file, so core's tests run against a newer Jido Harness (`f810a4c`) than
   the one the app and the terminal client run core against (`891e09b`); and Elixir 1.20
@@ -59,7 +59,14 @@ updated: 2026-12-02
   plan under *What exists today*: a request is drawn from the agent's own title and
   diff; the socket and the app answer any caller; the daemon runs the repository's git
   hooks when it commits and pushes.
-- Whether a real agent has been run in Stratta at all is not known here.
+- A real agent has run in Stratta: `~/.stratta` on the operator's Mac holds two Claude
+  threads with replies. Who ran them is not known; the operator says he has not run
+  Stratta (step 1).
+- Stratta inside a Mjolnir VM is planned and nothing of it is built: there is no VM and no
+  snapshot. The operator chose the route
+  ([ARCHITECTURE D7](md/governance/ARCHITECTURE.md#d7-the-first-thread-in-a-vm-is-a-whole-stratta-inside-it));
+  the phases in [the plan](md/plans/2026-12-02-stratta-in-a-mjolnir-vm/stratta-in-a-mjolnir-vm.md) are the drafting agent's.
+  Steps 2 and 3. The facts it rests on are in its *What is known*.
 - The tutorial on this repository is in `md/docs/tutorial/`: eight parts, 41 sections, a
   glossary and seven labs. Each step in `next.md` links to the sections to read first,
   and the tutorial keeps no table of steps. Run against the current code and
@@ -204,6 +211,10 @@ are run), which wait on its Phase 0 in step 13 and on the operator.
 ## Environment facts
 
 - Stratta needs Elixir 1.19 and Erlang/OTP 28.
+- The operator's Mac has Elixir 1.20.5 on Erlang/OTP 29, Claude Code 2.1.334,
+  `claude-agent-acp`, `stratta` at `~/.local/bin/stratta`, and Mjolnir's `mj` 0.1.0 at
+  `~/.local/bin/mj`, signed in. In this repository use `mj` directly: the Mjolnir tools
+  for Claude Code are set up for the Mjolnir folder only.
 - CI's required jobs ask for Elixir `1.19` and Erlang/OTP `28` and get the newest patch
   release of each. No exact pair is pinned.
 - A cloud session can run Elixir 1.19.7 on Erlang/OTP 28.5.0.9. OTP builds in about five
