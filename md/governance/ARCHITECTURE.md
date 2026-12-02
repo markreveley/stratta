@@ -115,7 +115,7 @@ the operator accepts it (repo-template R27).
 
 ### D1. The method is PropertyDamage's, whole
 
-*accepted · 2026-11-28 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md), [the wider comparison](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-methods-compared/methods-compared.md) · thread: none*
+*accepted · 2026-11-28 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md), [the wider comparison](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-methods-compared/methods-compared.md) · thread: none · claims: none*
 
 - Stratta is built by the method PropertyDamage's repository uses: behaviour specified in
   OpenSpec, a gate of commands every change must pass, evidence rules, a second reader on
@@ -132,7 +132,7 @@ the operator accepts it (repo-template R27).
 
 ### D2. OpenSpec sits at the root, as the tool ships
 
-*built · 2026-11-28 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) · thread: none*
+*built · 2026-11-28 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) · thread: none · claims: none*
 
 - `openspec/` holds the specs and the changes; the tool's skills are in
   `.agents/skills/`.
@@ -143,7 +143,7 @@ the operator accepts it (repo-template R27).
 
 ### D3. The method and the library are separate commitments
 
-*accepted · 2026-11-28 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) · thread: none*
+*accepted · 2026-11-28 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) · thread: none · claims: none*
 
 - PropertyDamage's library is committed to only after it has run against the daemon.
 - If it does not fit, PropCheck or StreamData takes its place, and nothing else in D1
@@ -151,7 +151,7 @@ the operator accepts it (repo-template R27).
 
 ### D4. Generated tests: StreamData for the pure modules; PropertyDamage tried on the daemon from a pinned commit
 
-*accepted · 2026-11-30 · analysis: [test libraries](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-30/outputs/stratta-test-libraries/test-libraries.md) · thread: [2026-11-30](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-30/outputs/stratta-test-libraries/2026-11-30_stratta-test-libraries.md)*
+*accepted · 2026-11-30 · analysis: [test libraries](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-30/outputs/stratta-test-libraries/test-libraries.md) · thread: [2026-11-30](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-30/outputs/stratta-test-libraries/2026-11-30_stratta-test-libraries.md) · claims: none*
 
 - **The pure modules** (the timeline's fold, diff parsing, label arithmetic) are tested
   with StreamData, declared as `{:stream_data, "~> 1.4", only: :test}`, the range
@@ -177,7 +177,7 @@ the operator accepts it (repo-template R27).
 
 ### D5. What plans, steps and spec changes are for
 
-*accepted · 2026-11-30 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) · thread: [2026-11-30](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-30/outputs/stratta-test-libraries/2026-11-30_stratta-test-libraries.md)*
+*accepted · 2026-11-30 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) · thread: [2026-11-30](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-30/outputs/stratta-test-libraries/2026-11-30_stratta-test-libraries.md) · claims: none*
 
 - A plan in `md/plans/` and a step in `next.md` say what is next and why.
 - An OpenSpec change is how one step's behaviour is specified and carried out.
@@ -187,7 +187,7 @@ the operator accepts it (repo-template R27).
 
 ### D6. What the method lacks is added only on evidence
 
-*accepted · 2026-11-30 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) · thread: [2026-11-30](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-30/outputs/stratta-test-libraries/2026-11-30_stratta-test-libraries.md)*
+*accepted · 2026-11-30 · analysis: [borrowing its method whole](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-27-weekly-review-three-legged-stool/outputs/stratta-borrowing-property-damage/borrowing-property-damage.md) · thread: [2026-11-30](https://github.com/markreveley/direction/blob/main/2026/11/2026-11-30/outputs/stratta-test-libraries/2026-11-30_stratta-test-libraries.md) · claims: none*
 
 - What the assembled verification design has and PropertyDamage's method lacks is added
   one part at a time, when something shows it is needed: checks held back from the

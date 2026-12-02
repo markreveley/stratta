@@ -23,6 +23,7 @@ Rules for any agent (Claude Code, Codex, Gemini and others) and for people. The 
 ## Working
 
 - Commit and push straight to `main`, without asking (repo-template R29).
+- Archive repo: `markreveley/direction` (repo-template R39). This repo is public, but its decisions and plans already link to analyses and threads there (R35).
 - Before changing a contract, check who reads it. `Stratta.API`'s operations and the socket's JSON frames are read by `tui/` and by any other client. The files under `~/.stratta` are read by every later version of the daemon, so a stored timeline has to keep loading.
 - The gate, in each of `core/`, `gui/` and `tui/`: `mix compile --warnings-as-errors`, `MIX_ENV=test mix compile --warnings-as-errors`, `mix format --check-formatted` and `mix test`. CI runs the same four on every push to any branch ([`md/docs/ci.md`](md/docs/ci.md) says what it runs and why). Run the gate before pushing where the machine can; a session that cannot, pushes and lets CI run it. Either way, read the run for the commit you pushed, and fix a red run before anything else: a push to `main` is not stopped by one. Never pipe a gate command: a pipe hides its exit code, so a failure reads as a pass.
 - A change to `.github/workflows/ci.yml` changes `md/docs/ci.md` in the same commit, and is followed by the control: `bin/ci_control.sh seed` on a branch, whose run must fail every check, written up in `md/tested/`.
@@ -38,3 +39,7 @@ Rules for any agent (Claude Code, Codex, Gemini and others) and for people. The 
 - A threshold, a stopping rule, an order or a "should not" in a plan is its drafter's suggestion, not a decision. If one is in the way, say so and ask; neither enforce it nor ignore it (design commitments, 4).
 - The tutorial is kept true. A change to code it quotes or describes updates the section in the same commit, and a new step in `next.md` links to the sections it needs. Before pushing, run `python3 md/docs/tutorial/scripts/check_excerpts.py` and `python3 md/docs/tutorial/scripts/check_next.py`. After editing its `source/`, rebuild with `scripts/build.py` and run `scripts/check_site.py`; never edit the built pages. The tutorial is how the operator understands the system without reading the code, so a stale section misleads the reader it is for.
 - A finding against the code or a document is an issue in `md/issues/`, with the commit it was seen at and whether it was run or read. A question for the operator is an `(operator)` step in `next.md` that links to an analysis, in direction, written so that he can decide without reading the code.
+
+## Exceptions to repo-template
+
+None.
