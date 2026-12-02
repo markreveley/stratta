@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-11-30
+updated: 2026-12-02
 ---
 
 # State
@@ -66,11 +66,11 @@ updated: 2026-11-30
   passing: its excerpt check (nine excerpts, one of them from the workflow file), its
   site check and `check_next.py`. Its restart check last ran on Elixir 1.14.0, before
   the comments were removed from the code. Part 8 describes the gate and CI. Of the
-  method it describes nothing else, and Parts 1 to 7 do not describe the eleven newest
-  steps or the two newest plans. It holds no step numbers: its source names a step by a key and the number
+  method it describes nothing else, and Parts 1 to 7 do not describe the thirteen newest
+  steps or the three newest plans. It holds no step numbers: its source names a step by a key and the number
   is looked up in `next.md` when the pages are built, so after a step is added or moved
   it needs `make_diagrams.py` and `build.py` run again, and `check_next.py` says so.
-  Its open items are steps 28 and 29.
+  Its open items are steps 30 and 31.
 - The method for building Stratta is PropertyDamage's, whole, by the operator's decision
   ([the plan](md/plans/2026-11-28-adopt-propertydamage-method/adopt-propertydamage-method.md),
   accepted; the analyses behind it are
@@ -111,8 +111,8 @@ updated: 2026-11-30
   on HexDocs describe two features its `main` has removed. Its repository runs the
   OpenSpec tool, pins Elixir 1.20.1 on Erlang/OTP 27.3.4, and ships a skill that
   interviews the user and generates a model.
-- Decisions that wait on the operator: steps 4 to 7, each with an analysis written to be
-  decided without the code; steps 26 and 27; and steps 30 and 31, which rest on the
+- Decisions that wait on the operator: steps 6 to 9, each with an analysis written to be
+  decided without the code; steps 28 and 29; and steps 32 and 33, which rest on the
   architecture proposal.
 - There are five design commitments. The fifth is no comments in the code. The code of
   the three apps has none: 169 comment lines were removed and their text is in
@@ -121,7 +121,7 @@ updated: 2026-11-30
 - The layout is repo-template's, synced at the commit in
   [`md/docs/repo-template-sync.md`](md/docs/repo-template-sync.md), and its check
   passes. `openspec/` at the root is the one declared exception to it. The design commitments
-  are in `md/docs/`; whether they become a governing document is step 27. The licence is
+  are in `md/docs/`; whether they become a governing document is step 29. The licence is
   Apache 2.0, in `LICENSE`, by the operator's decision; no file carries a copyright
   notice with a name.
 - git: everything is committed and pushed on `main`. Two branches on the remote are
@@ -132,8 +132,9 @@ updated: 2026-11-30
 
 ### The direction, and how to read `next.md`
 
-Steps 2 to 7 are about how Stratta is verified and sit ahead of the rest by the
-operator's direction. For the others, the order of `next.md` is the dependency graph: each step comes after everything it needs and nowhere
+Steps 2 and 3 put Stratta in a Mjolnir VM and are early by the operator's direction.
+Steps 4 to 9 are about how Stratta is verified and sit ahead of the rest, also by his
+direction. For the others, the order of `next.md` is the dependency graph: each step comes after everything it needs and nowhere
 later. Where two steps do not constrain each other, the operator's direction decides. The
 direction: the operator's host terminal, Rex first, is the environment, and Stratta is a
 guest in it ([`md/plans/2026-11-26-composed-surfaces/composed-surfaces.md`](md/plans/2026-11-26-composed-surfaces/composed-surfaces.md)). An agent's own
@@ -148,14 +149,14 @@ a question to look into; an **exploration** is built because the operator wants 
 the idea. The label describes a step and does not rank it. The order, the phases and any
 limit in the plans are suggestions drafted by agents; the operator decides
 ([operator.md](md/docs/operator.md)). Nothing here has been used in real work yet, so after
-steps 1 to 10 it is worth the operator looking over the rest of the list again.
+steps 1 to 12 it is worth the operator looking over the rest of the list again.
 
 ### Not scheduled
 
 Not scheduled, by the operator's decision: the reviewer agent, all of
 [`md/plans/2026-11-25-agent-approver/agent-approver.md`](md/plans/2026-11-25-agent-approver/agent-approver.md). The operator finds requests from
 coding agents appropriate and informative. It may return if unattended work changes
-that. It would need steps 11, 19 and 23.
+that. It would need steps 13, 21 and 25.
 
 Follow-up, not scheduled: the app as an environment. [`md/plans/2026-11-25-gui-first/gui-first.md`](md/plans/2026-11-25-gui-first/gui-first.md)
 Phases 1 to 6 (notifications and following, the command language and the command bar, the
@@ -165,9 +166,9 @@ Phases 2 and 3 of the behaviour-shaped-UI plan (the palette, which that plan bui
 the app-first plan's command language). They return once the host-terminal direction has
 been used (what counts as used is the operator's to say), and the first reason to return is to test that direction against a front end
 that hosts everything itself. Three parts of the app-first plan are not waiting: its
-Design 1, everything the app does going through `Stratta.API`, is what step 13's protocol
-document assumes of every client; its protocol version is built in step 13; and its login
-is the grant in step 16. Also unscheduled, until a reason is met in use: Phases 5 and 6
+Design 1, everything the app does going through `Stratta.API`, is what step 15's protocol
+document assumes of every client; its protocol version is built in step 15; and its login
+is the grant in step 18. Also unscheduled, until a reason is met in use: Phases 5 and 6
 of the composed-surfaces plan, a view that is not a page and the spike on a guest inside
 the viewer.
 
@@ -180,25 +181,25 @@ hold unless a thread runs somewhere the daemon does not, which would put this pl
 front of others. That is an argument, not a decision.
 
 Not scheduled, waiting on the operator: [`md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md`](md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md).
-Whether it enters `next.md`, and where, is step 26, the operator's. Its Phase 0 needs nothing: a
+Whether it enters `next.md`, and where, is step 28, the operator's. Its Phase 0 needs nothing: a
 scripted agent that misbehaves on purpose, and tests that record which boundaries hold
-today, with no fixes. It includes step 12's two reproductions and reuses them if step 12
+today, with no fixes. It includes step 14's two reproductions and reuses them if step 14
 is done first. Its Phase 4 spike belongs in the same sitting as Phase 0 of the
 thread-environments plan.
 
 Every other phase of every plan, each waiting on a finding or a decision that does not
 exist yet: Phases 1 to 4 of the code-mode plan, which wait for an orchestrating model;
-Phases 2 and 4 of the pane-threads plan, its Phase 3 being superseded by step 11; Phase 4 of
+Phases 2 and 4 of the pane-threads plan, its Phase 3 being superseded by step 13; Phase 4 of
 the policy plan, the assessment of letting a Jido runtime own the thread; Phases 3 and 4 of
 the telemetry plan, which need their measures defined tightly enough to test; Phases 4 and
 5 of the behaviour-shaped-UI plan; Phase 4 of the claim-graph plan and Phases 4 and 5 of
-the context-queries plan, which wait on step 21's result; Phases 3 and 4 of the
+the context-queries plan, which wait on step 23's result; Phases 3 and 4 of the
 delegated-authority plan, the external verifier and signed answers; Phase 4 of the choice-requests plan, the declared space, which waits
-on step 22; Phases 1 to 3 of the remote-access plan, which wait on step 24; Phases 2 to 4
-of the event-log plan, the file of events, which wait on what step 9's Phase 0 says an
+on step 24; Phases 1 to 3 of the remote-access plan, which wait on step 26; Phases 2 to 4
+of the event-log plan, the file of events, which wait on what step 11's Phase 0 says an
 evidence id should point at; and Phases 1 to 3 of the graphs plan (a thread's outcome
 and a check, a first graph of two threads written by hand, and the choice of how graphs
-are run), which wait on its Phase 0 in step 11 and on the operator.
+are run), which wait on its Phase 0 in step 13 and on the operator.
 
 ## Environment facts
 

@@ -22,7 +22,8 @@ Iroh, with an `mj` command. E2B and Fly Machines are alternatives on the same ax
 uses of Mjolnir are in view and only the first is this plan's: as where a thread's files
 and processes live, behind the behaviour; and the daemon itself running inside a Mjolnir
 machine so that it is always on, which needs nothing from this plan beyond a Linux
-machine with Elixir and has not been tried.
+machine with Elixir and has not been tried. That second use is its own plan,
+[Stratta inside a Mjolnir VM](../2026-12-02-stratta-in-a-mjolnir-vm/stratta-in-a-mjolnir-vm.md).
 
 One fact about Mjolnir bears on Phase 3's brokered push. It already has an endpoint,
 `POST /api/egress`, that calls an outside API with a stored secret and does not return

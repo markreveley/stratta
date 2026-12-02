@@ -99,7 +99,7 @@ is named.
 6. History survives a restart: the timeline is saved at most 400 ms after a change, and
    when the thread's process ends. Not established: whether that last save runs when a
    thread is deleted or the daemon stops
-   ([the issue](../issues/2026-11-27-thread-server-terminate.md), step 25 of `next.md`).
+   ([the issue](../issues/2026-11-27-thread-server-terminate.md), step 27 of `next.md`).
 7. Every stored file keeps loading in later versions. This is a rule the code is held to
    (`AGENTS.md`), not something the code checks.
 8. After a restart nothing is left waiting on a session that is gone. Known gaps: a
@@ -159,7 +159,7 @@ the operator accepts it (repo-template R27).
   properties that pass come in at once. Each one that fails comes in as the
   failing-first test of its fix, as Phase 2 of the adopt plan orders, because two of the
   four failing rules wait on the operator's decisions.
-- **The daemon**: PropertyDamage, in step 2 of `next.md`, as a git dependency pinned to
+- **The daemon**: PropertyDamage, in step 4 of `next.md`, as a git dependency pinned to
   its `main` at `7bfa10a8c8ec166eaffed4615f9de08082ddb692`, with the
   `pd-model-interview` skill from the same commit.
   - Not Hex: no Hex release ships the interview skill, and the latest, 0.2.0, is from
@@ -173,7 +173,7 @@ the operator accepts it (repo-template R27).
   is Apache-2.0. For them: PropEr's parallel state machine is the only one of the three
   that runs commands in real concurrent processes. Races between a thread's process, the
   socket and subscribers are tested by neither library chosen here.
-- Superseded if step 2 says no to PropertyDamage.
+- Superseded if step 4 says no to PropertyDamage.
 
 ### D5. What plans, steps and spec changes are for
 
@@ -197,3 +197,16 @@ the operator accepts it (repo-template R27).
   [the verification plan](../plans/2026-11-27-verification/verification.md) would have.
   It lost for the reason in D1.
 - Drafted by the agent that wrote the adopt plan and accepted by the operator.
+
+### D7. The first thread in a VM is a whole Stratta inside it
+
+*accepted · 2026-12-02*
+
+- To run a coding agent in a Mjolnir VM, the daemon, the agent and the project's files
+  all go inside the VM. The operator reaches the app through an SSH tunnel.
+- The alternative was Stratta on the operator's machine with only the agent in the VM. It
+  lost because Stratta reads diffs and makes commits on its own machine, so it would miss
+  the agent's edits.
+- Recommended by the drafting agent and chosen by the operator. Nothing has been run. The
+  phases are in
+  [the plan](../plans/2026-12-02-stratta-in-a-mjolnir-vm/stratta-in-a-mjolnir-vm.md).
