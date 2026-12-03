@@ -180,6 +180,7 @@ updated: 2026-12-02
    nothing; Phase 2 needs step 12. Small, and it is what makes step 12 pay immediately. It
    is also the data the first graphical view in step 25 is most likely to draw.
    Open against this plan: [waiting time cannot tell deciding from being away, and no plan says what the measures are for](md/issues/2026-11-30-waiting-time-and-what-is-measured.md). The operator decides what the measures are for before Phase 2.
+   Step 36 asks whether these spans name the function that handled them. Best decided before Phase 1.
     Read first, in the tutorial: [Traces and measures](md/docs/tutorial/source/tutorial.md#27-traces-and-measures).
 14. **(agent; exploration)** Phase 0 then Phase 1 of
    [`md/plans/2026-11-25-policy-as-actions/policy-as-actions.md`](md/plans/2026-11-25-policy-as-actions/policy-as-actions.md): the go/no-go on taking
@@ -215,6 +216,8 @@ updated: 2026-12-02
    and a client in a second language that lists threads and follows one. Needs nothing.
    The specs are most of the protocol document, which is why the two sit together; step
    24 needs the protocol, and so does anything remote.
+   Step 36 bears on this step: its analysis lists the operations and their callers from
+   the source by rule, and found things the specs and the protocol document will meet.
     Read first, in the tutorial: [The control socket](md/docs/tutorial/source/tutorial.md#15-the-control-socket); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [One registry, three renderers](md/docs/tutorial/source/tutorial.md#31-one-registry-three-renderers).
 17. **(agent; exploration)** Phase 1 of the composed-surfaces plan: the app taken apart. A page layout
    with nothing around it and the first three views cut out of the app as shared
@@ -428,3 +431,28 @@ updated: 2026-12-02
     Best done before step 5's Phase 2 and before steps 33 and 34 are decided, since it
     bears on all three. Numbered after the others so that no step's number changes.
     Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
+36. **(operator; exploration)** Decide whether Stratta gets a graph of its own code, and
+    what for. The `code-graph-stratta-beatcode-lean` analysis, in the archive repo and
+    listed under stratta in its root `MANIFEST.md`, ran the tools on the three apps and
+    sets out the choices in its sections 5 and 7. Nothing in use has called for this.
+    Decide:
+    - What a graph would be for: checks in CI and views for you, which the analysis
+      assumes because an agent can read the three apps whole, or something agents
+      navigate by.
+    - How much of it: nothing; Graphify as a picture only (it has 89% of the calls the
+      compiler resolves and none of the 70 connections that are not calls); the
+      compiler's calls, through Fathom or a small tracer; or Stratta's own connections
+      as well (named operations, GenServer messages, PubSub topics), with checks. The
+      last can ride on step 16, which already needs the list of operations.
+    - Whether the spans of step 13 carry the name of the function that handled them, so
+      that a trace points into the code.
+    - Whether any check made from this joins the gate, or runs beside it and reports.
+    The analysis also found four things in this repo that no issue records, in its
+    section 8. Say whether an agent should check each against the code and file it in
+    `md/issues/`: a cloud session ran Mix and all three suites from git checkouts, which
+    step 5 and `state.md` say it cannot; the app reaches the core by direct calls and no
+    named operation, which bears on step 16's protocol document; `ping` and
+    `thread.draft_pr` have no caller by name; and ctags gives no last line for an Elixir
+    function. Numbered after the others so that no step's number changes. Nothing waits
+    on it.
+    Read first, in the tutorial: [PubSub: topics and subscribers](md/docs/tutorial/source/tutorial.md#13-pubsub-topics-and-subscribers); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Traces and measures](md/docs/tutorial/source/tutorial.md#27-traces-and-measures).
