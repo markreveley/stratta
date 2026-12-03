@@ -218,6 +218,15 @@ is the grant in step 19. Also unscheduled, until a reason is met in use: Phases 
 of the composed-surfaces plan, a view that is not a page and the spike on a guest inside
 the viewer.
 
+Not scheduled, an exploration the operator asked to have written down:
+[`md/plans/2026-12-03-process-picture/process-picture.md`](md/plans/2026-12-03-process-picture/process-picture.md),
+a picture of the running daemon at the level of threads and requests, generated and never
+drawn by hand. Its Phase 0 needs nothing: regenerate the tutorial's figure of one
+permission request from a traced test in `core/`. Phase 1 waits on Phase 1 of the
+composed-surfaces plan, Phase 2 on the first property test of the daemon, and its canvas
+on the graphs plan. The tutorial's section 38 lists it. Whether Phase 0 enters `next.md`
+is the operator's to say.
+
 Not scheduled: [`md/plans/2026-11-25-thread-environments/thread-environments.md`](md/plans/2026-11-25-thread-environments/thread-environments.md), because
 nothing in the graph depends on it. It never blocks anything, so it can run whenever it is
 wanted, starting with its Phase 0 spike on how an agent CLI's own login reaches a fresh
