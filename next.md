@@ -526,6 +526,6 @@ updated: 2026-12-03
       is settled, and count what was dropped. Best done before step 3.
     Phase 2, a skill that drives a daemon with the demo agent, needs a session that runs
     Mix; its control uses step 37. Phases 4 and 6 are questions for the operator, Phase 5
-    waits on step 33, and Phase 7 is an idea the operator may take up or drop. Numbered
+    waits on step 33, and Phase 7 is a note for the graphs plan's Phase 2. Numbered
     last so that no step's number changes.
     Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).

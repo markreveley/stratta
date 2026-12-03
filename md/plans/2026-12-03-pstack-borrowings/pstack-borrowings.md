@@ -28,13 +28,14 @@ design commitments:
 3. One step added to step 3's review loop: each finding is rerun before it is acted on.
 4. Three questions for the operator: a scale for how sure a claim is; a fixed form for
    `(operator)` steps; and, if step 33 adopts a model, a record of which code it covers.
-5. One idea for Stratta itself, not scheduled: a thread type that gives one prompt to
-   several agents.
+5. A note for the graphs plan, whose Phase 2 already runs one prompt on two agents:
+   what pstack's bake-off and adversarial review would add there.
 
 ## Why this exists
 
-Kind: **need** for Phases 1 to 3, from facts in the code; **exploration** for Phase 7;
-Phases 4 to 6 are the operator's questions. Read from this repository at `9ffeace` and
+Kind: **need** for Phases 1 to 3, from facts in the code. Phases 4 to 6 are the
+operator's questions; he has left them in this plan, and none is a step. Phase 7 is a
+note for another plan. Read from this repository at `9ffeace` and
 from cursor/plugins at `4d76584`. None of pstack's skills was run.
 
 - **Rules with nothing to enforce them.** `AGENTS.md` and
@@ -74,8 +75,11 @@ size and threshold below is the drafting agent's suggestion
 
 1. **The table.** List every rule in `AGENTS.md` and `md/docs/design-commitments.md`
    with what enforces it: a CI job, a script someone must run, a test, a reviewer, or
-   nothing. Mark each read or run. The drafting agent suggests `md/docs/rules-and-checks.md`
-   and one line in `AGENTS.md` pointing to it; where it lives is the operator's.
+   nothing. Mark each read or run. It goes in `md/docs/rules-and-checks.md`, and one line
+   in `AGENTS.md` points to it, as the operator chose. pstack keeps its table inside the
+   instruction file, so that every session loads it. Here, which rules lack a check is
+   state that changes as checks land, and `AGENTS.md` holds only the rules in force
+   (repo-template R32); the pointer line is enough for an agent to find the table.
 2. **Sort the rules with no check.** For each, say the highest level that could enforce
    it, in pstack's order: the architecture makes the mistake impossible; a type or a
    compile error; a check whose error names what to do instead; a test; prose, for
@@ -159,14 +163,23 @@ alone. Steps 6, 7 and 38 give the options; only step 8 says which one its analys
 recommends. If yes, one line in `AGENTS.md` under
 *This repo's own rules*.
 
-### Phase 7: one prompt to several agents (exploration; not scheduled)
+### Phase 7: a note for the graphs plan's Phase 2 (nothing to build here)
 
-pstack's `arena` gives one task to several models, each in its own worktree, then picks
-a base and grafts in the best of the others. Its `interrogate` gives one diff to several
-models to break. Stratta already runs agents from several makers, each on its own branch
-and worktree. A thread type that starts N threads with one prompt, then shows their diffs
-side by side, would let the operator run either from Stratta. Nothing in use has asked for
-it. It is listed so that the idea is not lost; the operator says whether it becomes a plan.
+Running one prompt on several agents is already planned.
+[The graphs plan](../2026-11-26-graphs/graphs.md), Phase 2, runs one prompt on two agents
+in separate worktrees, waits for both, runs the project's check in each and reports which
+passed. [The code-mode plan](../2026-11-25-code-mode-orchestrator/code-mode-orchestrator.md)
+describes a model doing the same and comparing the diffs. pstack's versions of the idea
+would add three things, for whoever does that phase to weigh:
+
+- **A rubric written before the runs** (`arena`), so that runs that all pass the check
+  can still be compared on something fixed in advance.
+- **A judge from another maker than the author** (`arena`), scoring each run against the
+  rubric beside the operator, and a base picked with the best parts of the others grafted
+  in by hand. The graphs plan reports pass or fail only.
+- **The reverse shape** (`interrogate`): one diff given to several agents to break,
+  keeping only findings a rerun shows. That is step 3's second reader with more than one
+  reader.
 
 ## What it waits on
 
@@ -175,7 +188,7 @@ it. It is listed so that the idea is not lost; the operator says whether it beco
 - Phase 3: nothing; best before step 3.
 - Phases 4 and 6: the operator.
 - Phase 5: steps 33 and 4.
-- Phase 7: the operator.
+- Phase 7: nothing; it bears on the graphs plan's Phase 2.
 
 ## Not in scope
 
