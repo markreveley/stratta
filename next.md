@@ -428,7 +428,3 @@ updated: 2026-12-02
     Best done before step 5's Phase 2 and before steps 33 and 34 are decided, since it
     bears on all three. Numbered after the others so that no step's number changes.
     Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
-36. **(operator; need)** Tell Mjolnir's maintainer two things found while reading and using
-    it. They are in `LOCAL.md` in this repository's folder on your Mac, and not here,
-    because this repository is public. Nothing waits on it. Numbered after the others so
-    that no step's number changes.
