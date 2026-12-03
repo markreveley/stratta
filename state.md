@@ -47,8 +47,10 @@ updated: 2026-12-03
   parallel creates share a slot; a push from a thread with no worktree can commit the
   operator's files or report a push that did not happen; removing a project deletes
   worktrees, though the app says no files are deleted; agent text reaches the terminal
-  with its escape sequences. The fixes are
-  [the review-fixes plan](md/plans/2026-12-03-review-fixes/review-fixes.md), step 37.
+  with its escape sequences. The audit is
+  [`md/audits/2026-11-27-adversarial-review.md`](md/audits/2026-11-27-adversarial-review.md). The fixes are
+  [the review-fixes plan](md/plans/2026-12-03-review-fixes/review-fixes.md): step 37, and the
+  operator's choices in step 38.
 - A thread whose timeline was damaged by repeated ids before that change keeps the
   damage. Loading it gives every item its own id and repairs nothing else.
 - The operator's working assumption: agents are adversarial, and every concern should be

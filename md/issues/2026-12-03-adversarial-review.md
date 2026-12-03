@@ -6,7 +6,7 @@
 | Commit | Reviewed at `f102429` on 2026-11-27. Every item below rechecked at `3c752b5` on 2026-12-03 |
 | How | Each item says **run** or **read**. Run: Erlang/OTP 28.1 built from source, Elixir 1.19.0, dependencies from git checkouts at the versions in `gui/mix.lock` (Jido Harness `891e09b`), Linux, as a user with no git identity of its own. Scratch tests against the demo agent; they are not in the repository. The app was not run, no real agent was run, and nothing was run on macOS |
 | Rechecked | 2026-12-03 at `3c752b5`: the suite in `core/` passes (23 tests). One finding from the review is fixed and left out here, item ids repeating after a restart (fixed in `998ad88`): a thread continued across a restart now keeps its first request approved and its ids distinct |
-| Reported | here only; no tracker entry. The work is [the review-fixes plan](../plans/2026-12-03-review-fixes/review-fixes.md) |
+| Reported | [The audit](../audits/2026-11-27-adversarial-review.md) lists every item checked and its result; no tracker entry. The work is [the review-fixes plan](../plans/2026-12-03-review-fixes/review-fixes.md) |
 
 Items 1 to 9 are defects in the code. Items 10 to 14 are claims in plans or documents that
 the code or another document here contradicts.

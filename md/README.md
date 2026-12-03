@@ -8,7 +8,7 @@ Stratta's documents about itself and its work: the rules its plans keep, guides 
 | [`docs/`](docs/README.md) | the design commitments, notes for the operator, the guide to the app and the terminal, the tutorial |
 | [`plans/`](plans/README.md) | one folder per plan; `next.md` says which phases are scheduled |
 | [`issues/`](issues/README.md) | defects found in the code or its documents |
-| [`audits/`](audits/README.md) | nothing yet |
+| [`audits/`](audits/README.md) | dated readings of the repo against what it claims, with every item checked |
 | [`tested/`](tested/README.md) | nothing yet |
 
 Rules for this folder (what belongs here, naming, form): [repo-template](https://github.com/markreveley/repo-template/blob/main/template/md/README.md).

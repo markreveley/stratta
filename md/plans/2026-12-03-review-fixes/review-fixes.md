@@ -10,7 +10,8 @@ kind: need
 ## Summary
 
 Fix the defects that [the review's issue](../../issues/2026-12-03-adversarial-review.md)
-reproduced, in three groups: those with one right answer, done now; those that need a
+reproduced ([the audit](../../audits/2026-11-27-adversarial-review.md) lists everything
+checked, what held and what did not), in three groups: those with one right answer, done now; those that need a
 choice from the operator first; and those that need a measurement from real use. Then
 correct four plans where the issue shows a claim the code does not support.
 
@@ -68,8 +69,8 @@ and the issue's items 1 to 4, 7 and the two halves of 9 are marked fixed.
 
 ### Phase 2: decisions for the operator, then their fixes (small each)
 
-Each needs a choice before code. Ask them as one `(operator)` step in `next.md`, worded
-so that he can answer without the code:
+Each needs a choice before code. They are step 38 of `next.md`, worded so that the
+operator can answer without the code:
 
 - **Push from a thread with no worktree (item 5).** Refuse to push or ship such a
   thread; or push whatever branch the folder is on; or commit only the files the agent

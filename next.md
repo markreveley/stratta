@@ -466,9 +466,30 @@ updated: 2026-12-03
     text is cleaned on every path the terminal draws; the data directory is private and
     the development app checks origin. All but the origin check were run against the demo
     agent at `3c752b5` ([the issue](md/issues/2026-12-03-adversarial-review.md)). Needs
-    nothing. The plan's Phase 2 is four choices for the operator, to be added as an
-    `(operator)` step; Phase 3 waits on steps 2 and 27; Phase 4 corrects four plans.
+    nothing. The plan's Phase 2 is four choices for the operator, step 38; Phase 3 waits on steps 2 and 27; Phase 4 corrects four plans.
     Best done before step 12, which reads the stored timeline and the session that the
     first two fixes change; after step 3 if possible, so that the third fix sits beside
     that change's check. Numbered last so that no step's number changes.
     Read first, in the tutorial: [Links, monitors and letting it crash](md/docs/tutorial/source/tutorial.md#7-links-monitors-and-letting-it-crash); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
+38. **(operator; need)** Four choices from the review-fixes plan's Phase 2, each for a
+    defect that was run and seen ([the issue](md/issues/2026-12-03-adversarial-review.md),
+    items 5, 6 and 9). Each fix waits on your answer:
+    - **Push and ship from a thread that works in the project folder itself**, with no
+      worktree of its own. Today it commits every change in the folder, yours included,
+      and pushes to whatever branch the folder was on when the thread was made. Refuse
+      push and ship for such a thread; push the branch the folder is on now; or commit
+      only the files the agent changed.
+    - **Removing a project whose threads have uncommitted work.** Today the work is
+      deleted, though the app says no files are deleted. Refuse while work is uncommitted;
+      ask, listing the files; or keep the folders and only take the project out of the
+      list.
+    - **`y` and `n` in `stratta attach`.** Today one key answers a request whenever the
+      box you type in is empty, so a request that arrives as you start a word with `y`
+      or `n` is answered unread. Keep it; ask for a second key; or ignore the key for a
+      moment after a request appears.
+    - **A request nobody answers.** Today it is denied after ten minutes and shown as if
+      you had denied it. Keep ten minutes and show it as timed out; another limit; or no
+      limit. This bears on what waiting time means, the open question in
+      [the waiting-time issue](md/issues/2026-11-30-waiting-time-and-what-is-measured.md).
+    Step 37 needs none of these. Numbered last so that no step's number changes.
+    Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
