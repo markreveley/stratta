@@ -255,6 +255,22 @@ give. Which to build, if any, is the operator's.
   the honest outcome "interrupted", for the graph to decide what follows?
 - If a graph is data, who may write one: the operator only, or a model, with the graph
   shown before it runs?
+- Should a thread carry a contract? Raised on 2026-12-02 from reading
+  [Foreman](https://foreman.steamfield.io/), a tool in which one coding agent hands work
+  to others: its page was read, the tool was not run. There each task has a brief with
+  four parts: the goal, a list of files it may change, the checks to run, and the report
+  the agent must leave. Three things follow that this plan does not have, none designed
+  here and none asked for by anything in use:
+  - The contract as data on `thread.create`, written by the operator or by another
+    agent, and stored and never interpreted by Stratta.
+  - A scope check made by the daemon: the files in the thread's diff against the list
+    the contract allows, reported with the outcome (Design 2). It does not rest on what
+    the agent says it changed.
+  - `stratta wait`: return when a thread finishes, fails or has a request waiting. The
+    socket's `subscribe` carries what it needs; no command exposes it. Phase 2's "wait
+    for both" needs the same thing.
+  The first OpenSpec change (step 3 of `next.md`) uses an OpenSpec change and a written
+  brief in a contract's place; what that shows bears on whether one is wanted.
 
 ## Findings
 
