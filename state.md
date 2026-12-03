@@ -148,8 +148,8 @@ updated: 2026-12-02
 - git: everything is committed and pushed on `main`. Two branches on the remote are
   controls, hold seeded faults, show a failed run on purpose and are never merged:
   `control/ci-faults` and `control/git-identity`. Their results are written up, so they
-  can be deleted. The other branches, `graphs-and-event-log` among them, hold nothing
-  that is not on `main`.
+  can be deleted. The other branches, `graphs-and-event-log` and `claude/composed-surfaces`
+  among them, hold nothing that is not on `main`.
 
 ### The direction, and how to read `next.md`
 
