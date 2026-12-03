@@ -930,6 +930,7 @@ What is not on the list:
 - *Choices* Phase 4, a space of steps declared in advance, which waits on step [[step:composed-4]].
 - *The reviewer*, entirely, by the operator's decision on 26 November 2026: requests from coding agents have been appropriate in attended use, and it returns only if unattended work makes answering them a burden. [[s30]] still explains it.
 - Remote access Phases 1 to 3.
+- *A picture of the running daemon*, entirely: a figure of one request generated from a traced test, a live view of threads and requests, and counterexamples drawn as message charts. An exploration nobody has scheduled.
 
 ### 39. The labs, and an order for reading the code
 
