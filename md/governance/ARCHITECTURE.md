@@ -99,7 +99,7 @@ is named.
 6. History survives a restart: the timeline is saved at most 400 ms after a change, and
    when the thread's process ends. Not established: whether that last save runs when a
    thread is deleted or the daemon stops
-   ([the issue](../issues/2026-11-27-thread-server-terminate.md), step 27 of `next.md`).
+   ([the issue](../issues/2026-11-27-thread-server-terminate.md), step 28 of `next.md`).
 7. Every stored file keeps loading in later versions. This is a rule the code is held to
    (`AGENTS.md`), not something the code checks.
 8. After a restart nothing is left waiting on a session that is gone. Known gaps: a
@@ -210,3 +210,40 @@ the operator accepts it (repo-template R27).
 - Recommended by the drafting agent and chosen by the operator. Nothing has been run. The
   phases are in
   [the plan](../plans/2026-12-02-stratta-in-a-mjolnir-vm/stratta-in-a-mjolnir-vm.md).
+
+### D8. Stratta requires Elixir 1.20 on Erlang/OTP 29
+
+*accepted · 2026-12-02*
+
+- Stratta requires Elixir 1.20 and Erlang/OTP 29, the pair on the operator's machine,
+  and CI's required jobs run on that pair. Elixir 1.19 is no longer supported.
+- The alternative was to stay on Elixir 1.19 with Erlang/OTP 28. It lost because the
+  operator's machine could not then pass the gate, and because 1.20's type checker
+  reports code that does nothing, which 1.19 does not see.
+- What was known when it was decided: on Elixir 1.20.5 with Erlang/OTP 28 every test
+  passes in CI and the compiler reports three things, none a defect a user would meet
+  ([the issue](../issues/2026-11-28-ci-first-run.md), item 3). Stratta had not been run
+  on Erlang/OTP 29. Jido Harness's own CI tests Elixir 1.20 on Erlang/OTP 29.
+- Recommended by the `elixir-1-20` analysis and decided by the operator. Not yet in
+  place: step 1 of `next.md`.
+
+### D9. The first spec is one rule about answers, built with Stratta and read by a second agent the operator drives
+
+*accepted · 2026-12-02*
+
+- The first change made through OpenSpec is
+  [`answer-only-waiting-requests`](../../openspec/changes/answer-only-waiting-requests/proposal.md):
+  an answer reaches only a request that is still waiting. The timeline's spec, which
+  Phase 2 of the adopt plan named first, comes second.
+- It is built in a Stratta thread by one coding agent and read by a second agent, from
+  another maker, in a second Stratta thread. The operator starts both and answers every
+  request. No agent answers a request, so the open question of who may answer
+  (section 4, rule 5) is not in play.
+- The alternatives. For the first spec: the timeline, which lost because two of its
+  requirements wait on decisions not yet made. For the second reader on this change: an
+  outside tool that has one agent delegate to another, which lost because Stratta
+  already runs several agents in threads; and a reviewer in CI, which is still open.
+- This decides the method for this one change. How a second reader sees every change is
+  still step 8 of `next.md`, and this change's report is evidence for it.
+- Proposed in conversation with a drafting agent and decided by the operator.
+

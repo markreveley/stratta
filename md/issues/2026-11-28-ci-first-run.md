@@ -81,5 +81,6 @@
 - **Proposed.** If the operator decides for 1.20: remove the unused line, remove the
   unused case after reading why it was written, replace `&&` with two statements, and
   make the 1.20 jobs required.
-- **Status.** Open; waits on the step in `next.md` that decides Elixir 1.20. Until then
-  the 1.20 jobs report and do not fail the run.
+- **Status.** Open. The operator decided for 1.20 ([ARCHITECTURE D8](../governance/ARCHITECTURE.md#d8-stratta-requires-elixir-120-on-erlangotp-29));
+  the three are removed in step 1 of `next.md`. Until then the 1.20 jobs report and do
+  not fail the run.

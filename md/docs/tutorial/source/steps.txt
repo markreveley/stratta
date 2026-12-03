@@ -1,13 +1,14 @@
 # A key for each step of next.md that this tutorial mentions, and the words that step
 # begins with there. scripts/steps.py looks the number up from these when the pages
 # and the diagram are built. If a step is reworded at its start, correct its line here.
-first-runs	Send the report from your first runs on your own machine, and in
+first-runs	Run the gate on your own machine and say what happened.
 propertydamage-trial	Try PropertyDamage on the daemon and say whether to use it. Back
 adopt-method	What is left of Phase 1 of [`md/plans/2026-11-28-adopt-propertyda
 open-tool-calls	Decide what a thread shows for a tool call that never finished.
 fold-raise	Decide whether the code that folds events may ever raise.
 second-reader	Decide how a second reader sees each change.
-elixir-1-20	Decide whether Stratta requires Elixir 1.20. Your Mac runs Elixi
+elixir-1-20	Make Stratta require Elixir 1.20 on Erlang/OTP 29
+first-spec	The first change made through OpenSpec, built with Stratta:
 pane-threads-0	Phase 0 of [`md/plans/2026-11-25-pane-threads-via-hooks/pane-thr
 decision-records	Phases 0 to 2 of [`md/plans/2026-11-25-decision-records/decision
 telemetry	Phases 1 and 2 of [`md/plans/2026-11-25-decision-telemetry/decis

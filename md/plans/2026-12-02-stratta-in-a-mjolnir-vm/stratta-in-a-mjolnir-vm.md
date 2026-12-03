@@ -25,8 +25,9 @@ Kind: **exploration**.
 The operator wants Stratta to run a coding agent in a Mjolnir VM. No use of Stratta has
 needed it yet. It may also help two other things:
 
-- Some steps in `next.md` need a machine with Elixir 1.19 and Erlang/OTP 28. This VM is
-  one.
+- Some steps in `next.md` need a machine with the versions Stratta requires and access
+  to Hex. This VM can be one. The operator's Mac is one too, once step 1 of `next.md` is
+  done, so nothing waits on the VM for that.
 - The remote-access plan's Phase 0 needs a second machine. This VM can be it.
 
 The operator chose running all of Stratta in the VM
@@ -104,7 +105,8 @@ None of these commands has been run. Where one is wrong, fix it here.
 
 4. Install the system programs:
    `apt-get update && apt-get install -y build-essential git python3 unzip curl gh`
-5. As `stratta`, install Erlang/OTP 28, Elixir 1.19 and Node. The image's `mise` can do
+5. As `stratta`, install Erlang/OTP 29, Elixir 1.20 and Node
+   ([ARCHITECTURE D8](../../governance/ARCHITECTURE.md#d8-stratta-requires-elixir-120-on-erlangotp-29)). The image's `mise` can do
    this. If it builds Erlang from source and that is too slow, use the ready-made builds
    that CI uses. Write which way worked.
 6. As `stratta`, install the agent:

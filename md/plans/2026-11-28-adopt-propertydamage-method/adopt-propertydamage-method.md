@@ -58,15 +58,20 @@ this plan.
    its control showed every check can fail; and its first run was the suite's first on
    those versions ([the report](../../tested/2026-11-28-0046-ci-first-run.md),
    [what it found](../../issues/2026-11-28-ci-first-run.md)).
-2. `.tool-versions` with one exact Elixir and Erlang/OTP, once the operator has said
-   what his machine runs.
+2. `.tool-versions` with one exact Elixir and Erlang/OTP: Elixir 1.20 on Erlang/OTP 29
+   ([ARCHITECTURE D8](../../governance/ARCHITECTURE.md#d8-stratta-requires-elixir-120-on-erlangotp-29)),
+   in step 1 of `next.md`.
 3. `mix credo --strict` in the gate, after one run of it has been read.
 4. From the first run: a `core/mix.lock`, so the three apps are tested against one
    version of Harness.
 5. The tutorial's checks and the layout check as a fourth job. Proposed by the drafting
    agent; today agents run them by hand.
 
-### Phase 2: the first spec
+### Phase 2: the timeline's spec
+
+The first spec is not this one: it is one rule about answers, in step 3 of `next.md`
+([ARCHITECTURE D9](../../governance/ARCHITECTURE.md#d9-the-first-spec-is-one-rule-about-answers-built-with-stratta-and-read-by-a-second-agent-the-operator-drives)).
+This is the second.
 
 `openspec/specs/timeline/spec.md`, written from the fourteen rules the spike used
 (its scripts, `stratta-verification-design`) and the operator's
