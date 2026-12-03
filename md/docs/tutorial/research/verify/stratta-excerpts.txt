@@ -1,4 +1,4 @@
-Stratta checkout: bb76f27 2026-12-03
+Stratta checkout: 4fcdec9 2026-12-03
 
 ok            fig-handle-info    core/lib/stratta/thread_server.ex, lines 175 to 184
 ok            fig-children       core/lib/stratta/application.ex, lines 15 to 22
