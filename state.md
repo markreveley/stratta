@@ -250,9 +250,15 @@ are run), which wait on its Phase 0 in step 14 and on the operator.
   minutes from `otp_src_28.5.0.9.tar.gz` on its GitHub release page
   (`apt-get install libncurses-dev libssl-dev`, then `./configure --prefix=DIR`,
   `make -j2`, `make install`), and Elixir's `elixir-otp-28.zip`, from its GitHub release,
-  unpacks beside it. It cannot reach the Hex registry, so Mix cannot fetch there; whether
-  the three suites can be run from git checkouts of their dependencies has not been
-  tried. It can push and then read CI's
+  unpacks beside it. It cannot reach the Hex registry, so Mix cannot fetch there. The
+  suites of `core/` and `tui/` run there from git checkouts of their dependencies, through
+  `STRATTA_VENDOR_DEPS` (README, *Building offline*): Hex from
+  `mix archive.install github hexpm/hex branch latest`, rebar3 from its GitHub release
+  with `mix local.rebar rebar3 PATH`, and checkouts at the versions in `gui/mix.lock`:
+  `agentjido/jido_harness`, `trust-arbor/arbor_acp` (tag `arbor_acp-v1.0.0-rc.5`),
+  `trust-arbor/arbor_rpc` (tag `v1.0.0-rc.4`), `zoi`, `decimal`, `jason`, `telemetry`
+  and `phoenix_pubsub`. They were run as a user other than root. `gui/` needs thirteen
+  more packages and was not tried. It can push and then read CI's
   result: GitHub's API answers there, logs included, at
   `https://api.github.com/repos/markreveley/stratta/actions/runs`, which `gh api` reaches
   there; `gh` commands that are not plain REST calls, such as `gh pr list`, do not work
