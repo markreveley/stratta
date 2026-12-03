@@ -493,3 +493,17 @@ updated: 2026-12-03
       [the waiting-time issue](md/issues/2026-11-30-waiting-time-and-what-is-measured.md).
     Step 37 needs none of these. Numbered last so that no step's number changes.
     Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
+39. **(agent; experiment)** The two parts of
+    [`md/plans/2026-12-03-verification-gaps/verification-gaps.md`](md/plans/2026-12-03-verification-gaps/verification-gaps.md)
+    that need nothing. That plan covers five things on verification that no other plan or
+    step does: weakened checks, races, where a requirement came from, a scenario-to-test
+    check, and how much verification a change gets.
+    - Phase 1, item 1: list every commit on `main` that weakened a check, and whether its
+      message said so. Write the list in the plan's Findings. An empty list says the
+      report in item 2 is not needed yet.
+    - Phase 2, item 1: list every place where two callers can change the same state with
+      no single process between them, each marked read or run. Its item 2, the
+      concurrent tests, follows step 37.
+    Phases 3 and 5 are questions for the operator, best decided with steps 34 and 8.
+    Phase 4 needs step 3. Numbered last so that no step's number changes.
+    Read first, in the tutorial: [Tasks: work that must not block the owner](md/docs/tutorial/source/tutorial.md#10-tasks-work-that-must-not-block-the-owner); [PubSub: topics and subscribers](md/docs/tutorial/source/tutorial.md#13-pubsub-topics-and-subscribers); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
