@@ -62,6 +62,13 @@ updated: 2026-12-03
   much verification a change gets. Step 39 holds the two parts that need nothing; two
   phases are the operator's questions. Its analysis, `stratta-verification-process`, is
   in the archive repo.
+- Proposed, nothing built:
+  [the pstack-borrowings plan](md/plans/2026-12-03-pstack-borrowings/pstack-borrowings.md),
+  what to take from pstack's agent skills: a table pairing each rule with what enforces
+  it and a check for comments, a skill that drives a daemon with the demo agent, and a
+  rerun of each finding before it is acted on. Step 41. No rule in `AGENTS.md` or the
+  design commitments beyond the gate has a check in CI; the comments rule among them.
+  Its analysis, `stratta-pstack`, is in the archive repo.
 - A thread whose timeline was damaged by repeated ids before that change keeps the
   damage. Loading it gives every item its own id and repairs nothing else.
 - The operator's working assumption: agents are adversarial, and every concern should be

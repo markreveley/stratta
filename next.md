@@ -513,3 +513,19 @@ updated: 2026-12-03
     asked to review or grade work. The choices: add it as doctrine; write it into the
     verification-gaps plan instead; or leave it. Nothing waits on it. Numbered last so
     that no step's number changes.
+41. **(agent; need)** The parts of
+    [`md/plans/2026-12-03-pstack-borrowings/pstack-borrowings.md`](md/plans/2026-12-03-pstack-borrowings/pstack-borrowings.md)
+    that need nothing. The plan takes from pstack, a set of agent skills in Cursor's
+    plugin repository, what fits this repository's rules.
+    - Phase 1: a table of every rule in `AGENTS.md` and the design commitments with what
+      enforces it, then a check that the code has no comments, run in CI. A change to the
+      workflow, so `md/docs/ci.md` changes in the same commit and the control follows: the
+      check must fail on the parent of `1c021fb`, which still has the 169 comments, and
+      on a branch with one comment seeded into each app, written up in `md/tested/`.
+    - Phase 3: in group 3 of the first change's `tasks.md`, rerun each finding before it
+      is settled, and count what was dropped. Best done before step 3.
+    Phase 2, a skill that drives a daemon with the demo agent, needs a session that runs
+    Mix; its control uses step 37. Phases 4 and 6 are questions for the operator, Phase 5
+    waits on step 33, and Phase 7 is an idea the operator may take up or drop. Numbered
+    last so that no step's number changes.
+    Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
