@@ -23,10 +23,10 @@ updated: 2026-12-03
   control has been run: with one fault of each kind seeded into each app, all twelve
   checks fail ([the report](md/tested/2026-11-28-0057-ci-control.md)). A failed run does
   not stop a push to `main`. The suite has not been run on macOS.
-- `md/governance/DOCTRINE.md` holds one statement, T1: when verification is solved for a
-  class of changes, and the five conditions it needs. `AGENTS.md`'s reading list points to
-  it. Its source and every later change to it are recorded in the archive repo, named
-  there as Stratta's attribution log. Nothing checks it: it is doctrine, not a rule.
+- `md/glossary/` holds the terms Stratta defines; today one, `verification`: when
+  verification is solved for a class of changes, and the five conditions it needs.
+  `AGENTS.md`'s reading list points to it. Nothing checks it. The archive repo keeps where
+  it came from; nothing here names its source.
 - Open from CI's first runs ([the issue](md/issues/2026-11-28-ci-first-run.md)): `core/`
   has no lock file, so core's tests run against a newer Jido Harness (`f810a4c`) than
   the one the app and the terminal client run core against (`891e09b`); and Elixir 1.20

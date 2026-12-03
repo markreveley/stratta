@@ -507,10 +507,9 @@ updated: 2026-12-03
     Phases 3 and 5 are questions for the operator, best decided with steps 34 and 8.
     Phase 4 needs step 3. Numbered last so that no step's number changes.
     Read first, in the tutorial: [Tasks: work that must not block the owner](md/docs/tutorial/source/tutorial.md#10-tasks-work-that-must-not-block-the-owner); [PubSub: topics and subscribers](md/docs/tutorial/source/tutorial.md#13-pubsub-topics-and-subscribers); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
-40. **(operator; exploration)** Decide whether `md/governance/DOCTRINE.md` gets a second
-    statement beside T1: *judgment that a pipeline relies on is kept as checks shown able
+40. **(operator; exploration)** Decide whether Stratta gets a `md/governance/DOCTRINE.md`
+    with one statement: *judgment that a pipeline relies on is kept as checks shown able
     to fail; a judge's findings advise until they become one.* A judge here is a model
-    asked to review or grade work. The argument for it, and its limits, are in the
-    archive repo's analysis of where verification judgment goes. The choices: add it as T2; leave T1
-    alone; or fold the idea into the verification-gaps plan instead. Nothing waits on
-    it. Numbered last so that no step's number changes.
+    asked to review or grade work. The choices: add it as doctrine; write it into the
+    verification-gaps plan instead; or leave it. Nothing waits on it. Numbered last so
+    that no step's number changes.
