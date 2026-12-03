@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # State
@@ -40,6 +40,15 @@ updated: 2026-12-02
   plan [`adversarial-boundaries`](md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md) that follows from it;
   and the plans [`event-log`](md/plans/2026-11-26-event-log/event-log.md) and [`graphs`](md/plans/2026-11-26-graphs/graphs.md), with
   sentences in seven other plans that point at them.
+- Open from an adversarial review ([the issue](md/issues/2026-12-03-adversarial-review.md)),
+  run against the demo agent at `3c752b5` except where it says read: a restarted thread
+  does not resume the agent's conversation; stopping a thread's process neither ends its
+  session nor saves its last items; `thread.approve` approves any decision but `deny`;
+  parallel creates share a slot; a push from a thread with no worktree can commit the
+  operator's files or report a push that did not happen; removing a project deletes
+  worktrees, though the app says no files are deleted; agent text reaches the terminal
+  with its escape sequences. The fixes are
+  [the review-fixes plan](md/plans/2026-12-03-review-fixes/review-fixes.md), step 37.
 - A thread whose timeline was damaged by repeated ids before that change keeps the
   damage. Loading it gives every item its own id and repairs nothing else.
 - The operator's working assumption: agents are adversarial, and every concern should be

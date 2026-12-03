@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # Next
@@ -323,6 +323,7 @@ updated: 2026-12-02
     route, events written as they arrive, and the tests are worth having either way. The
     finding is filed in
     [`md/issues/2026-11-27-thread-server-terminate.md`](md/issues/2026-11-27-thread-server-terminate.md).
+    Both cases were run at `3c752b5` and both fail; step 37 does this step.
     Read first, in the tutorial: [Links, monitors and letting it crash](md/docs/tutorial/source/tutorial.md#7-links-monitors-and-letting-it-crash).
 29. **(operator; experiment)** Decide whether
     [`md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md`](md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md) enters this list,
@@ -456,3 +457,18 @@ updated: 2026-12-02
     function. Numbered after the others so that no step's number changes. Nothing waits
     on it.
     Read first, in the tutorial: [PubSub: topics and subscribers](md/docs/tutorial/source/tutorial.md#13-pubsub-topics-and-subscribers); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Traces and measures](md/docs/tutorial/source/tutorial.md#27-traces-and-measures).
+37. **(agent; need)** Phase 1 of
+    [`md/plans/2026-12-03-review-fixes/review-fixes.md`](md/plans/2026-12-03-review-fixes/review-fixes.md):
+    six fixes from an adversarial review, each with its failing test first. A stopped
+    thread ends its session and saves, which does step 28; a restarted thread resumes the
+    agent's conversation; `thread.approve` refuses a decision that is not `approve` or
+    `deny` (today `"reject"` approves); threads created at once get their own slots; agent
+    text is cleaned on every path the terminal draws; the data directory is private and
+    the development app checks origin. All but the origin check were run against the demo
+    agent at `3c752b5` ([the issue](md/issues/2026-12-03-adversarial-review.md)). Needs
+    nothing. The plan's Phase 2 is four choices for the operator, to be added as an
+    `(operator)` step; Phase 3 waits on steps 2 and 27; Phase 4 corrects four plans.
+    Best done before step 12, which reads the stored timeline and the session that the
+    first two fixes change; after step 3 if possible, so that the third fix sits beside
+    that change's check. Numbered last so that no step's number changes.
+    Read first, in the tutorial: [Links, monitors and letting it crash](md/docs/tutorial/source/tutorial.md#7-links-monitors-and-letting-it-crash); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).

@@ -5,7 +5,7 @@
 | What was checked | `core/lib/stratta/thread_server.ex` and `core/lib/stratta/threads.ex` |
 | Commit | `c387317` |
 | How | Read. Not run |
-| Rechecked | not yet |
+| Rechecked | Run at `3c752b5` with the demo agent: both cases fail as predicted ([the review's issue](2026-12-03-adversarial-review.md), item 2) |
 | Reported | here only; no tracker entry. `next.md` already has the step that tests it |
 
 ## 1. The process does not trap exits
