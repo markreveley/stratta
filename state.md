@@ -69,6 +69,13 @@ updated: 2026-12-03
   rerun of each finding before it is acted on. Step 41. No rule in `AGENTS.md` or the
   design commitments beyond the gate has a check in CI; the comments rule among them.
   Its analysis, `stratta-pstack`, is in the archive repo.
+- Proposed, nothing built:
+  [the nix plan](md/plans/2026-12-04-nix/nix.md): a `flake.nix` that pins the tools the
+  gate needs, used on the operator's Mac, in CI and in the Mjolnir VM, gated on whether
+  Nixpkgs carries Elixir 1.20 on Erlang/OTP 29; then three explorations (the VM built from
+  it, NixOS's test driver for runs across machines, a thread's agent in the project's Nix
+  shell). No step in `next.md` yet; that is the operator's question. Its analysis,
+  `stratta-nix`, is in the archive repo.
 - A thread whose timeline was damaged by repeated ids before that change keeps the
   damage. Loading it gives every item its own id and repairs nothing else.
 - The operator's working assumption: agents are adversarial, and every concern should be

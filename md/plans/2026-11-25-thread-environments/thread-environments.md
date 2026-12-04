@@ -149,6 +149,9 @@ the test of whether the environment behaviour was drawn in the right place.
 
 ## Open questions
 
+- An implementation that starts a thread's agent inside the project's Nix shell is
+  [the nix plan](../2026-12-04-nix/nix.md), Phase 4.
+
 - ~~Does the daemon stay on the operator's machine and drive a remote environment, or does
   a daemon run in each environment?~~ Settled on 2026-11-25 by Design 8 of
   [the app first](../2026-11-25-gui-first/gui-first.md): a remote host means a daemon on that machine, reached

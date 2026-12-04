@@ -131,6 +131,9 @@ None of these commands has been run. Where one is wrong, fix it here.
     remove that second VM with `mj kill VM_ID`. Read the id twice: `mj kill` destroys the
     VM. Keep the first VM until the operator has finished Phase 2.
 
+Items 4 and 5 could instead take the tools from a `flake.nix` in this repository,
+if [the nix plan](../2026-12-04-nix/nix.md) reaches its Phase 1.
+
 **Done when** item 14 works. Write into Findings: the commands that worked, the versions
 installed, and how long it took.
 
