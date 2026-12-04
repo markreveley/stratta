@@ -68,9 +68,11 @@ Phases 2 to 4: the operator asked what Nix could do for Stratta after reading th
 
 ## Phases
 
-### Phase 0: does Nixpkgs carry what Stratta needs? (agent; experiment; small; step 2 of `next.md`)
+### Phase 0: does it work on the operator's Mac? (agent, on the operator's Mac; experiment; small; step 2 of `next.md`)
 
-On any machine with Nix and access to Hex:
+In a session on the operator's Mac, which is where it has to prove itself. The operator
+has agreed to Nix being installed there for this spike; whether it stays depends on the
+result. Record how it was installed, so that it can be removed if the answer is no.
 
 1. Find the Nixpkgs attributes for Erlang/OTP 29 and Elixir 1.20 (for example
    `beam.packages.erlang_29.elixir_1_20`) and the exact versions they give. Compare
@@ -80,13 +82,18 @@ On any machine with Nix and access to Hex:
 3. In that shell, in each of `core/`, `gui/` and `tui/`: `mix deps.get` and the gate's
    four commands, none of them piped.
 
+4. Compare with the same gate run without Nix on the same Mac (step 3), if that has
+   been done: the same results, and how long each took.
+
 Write the result in `md/tested/`: the versions Nixpkgs gave, whether they match step 1's
-pair, and the gate's outcome.
+pair, the gate's outcome in the shell, and what was awkward. End with a recommendation on
+question 1.
 
-**Gate.** If Nixpkgs does not have the pair, or the native helper does not build, the plan
-stops here and `.tool-versions` alone stays the pin. "No" is a possible answer.
+**Gate.** If Nixpkgs does not have the pair, the native helper does not build, or the gate
+does not pass in the shell on the Mac, the plan stops here, `.tool-versions` alone stays
+the pin, and Nix can come off the Mac. "No" is a possible answer.
 
-### Phase 1: the flake is how every machine gets the tools (agent; small to medium; needs Phase 0 and the operator's answer to question 1)
+### Phase 1: the flake is how every machine gets the tools (agent; small to medium; needs a yes from Phase 0)
 
 - `flake.nix` and `flake.lock` at the root, with the shell from Phase 0.
 - CI installs Nix and runs the gate through the shell (`nix develop -c mix test` and the
@@ -153,12 +160,18 @@ which places isolation with the environment, outside this repository.
 
 ## Questions for the operator
 
-1. **Which file is the pin?** Step 1 adds `.tool-versions`. With a flake there are two
-   files naming the same versions. Choices: keep both, with a CI check that they agree;
-   let the flake be the pin and keep `.tool-versions` only for machines without Nix; or
-   no flake, if Phase 0 says no.
-2. **Nix on the Mac.** Phase 1 is done when the gate has run through the shell on your
-   Mac, which needs Nix installed there. Is that acceptable?
+1. **Which file says which versions to use, if both exist?** Both files are short lists
+   of exact versions. `.tool-versions` (from step 1) is read by version managers such as
+   `mise` and by CI. `flake.nix` is read by Nix, and names more tools. If both exist they
+   can disagree, and one of them has to be the one that wins. The drafting agent's
+   suggestion: the flake wins, and a check in CI fails when `.tool-versions` says
+   something different, so machines without Nix still get the same versions. Not to be
+   decided now: Phase 0's report recommends, and the operator decides then.
+
+## Answered
+
+- **Nix on the Mac** (2026-12-04): yes, if Phase 0 shows it is worth it on the Mac with
+  Elixir. So Phase 0 runs on the Mac, and Nix is installed there for the spike.
 
 ## Findings
 

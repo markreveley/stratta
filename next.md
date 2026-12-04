@@ -25,18 +25,22 @@ updated: 2026-12-04
    Done when CI's run for the push is green on 1.20 and 29 and its control fails every
    check.
    Read first, in the tutorial: [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
-2. **(agent; experiment)** Find out whether Nix can give every machine the tools the
-   gate needs: Phase 0 of [the nix plan](md/plans/2026-12-04-nix/nix.md). A research
-   spike, on a machine with Nix and access to Hex:
+2. **(agent, blocked on operator; experiment)** Find out whether Nix is worth using on
+   the operator's Mac to give it the tools the gate needs: Phase 0 of
+   [the nix plan](md/plans/2026-12-04-nix/nix.md). A research spike, in a session on
+   the operator's Mac. He has agreed to Nix being installed there for it; whether it
+   stays depends on the answer. Write down how it was installed, so it can be removed.
    - Find the Nixpkgs packages for Erlang/OTP 29 and Elixir 1.20 and the exact versions
      they give, and compare them with the pair step 1 writes into `.tool-versions`.
    - On a branch, write a first `flake.nix` with a development shell holding those two,
      git, a C compiler toolchain, `make`, Python 3 and `gh`, and lock it.
    - In that shell, in each of `core/`, `gui/` and `tui/`: `mix deps.get` and the gate's
-     four commands, none of them piped.
+     four commands, none of them piped. Best done in the same sitting as step 3, which
+     runs the same gate on the Mac without Nix, so the two can be compared.
    Done when a report in `md/tested/` gives the versions, whether they match step 1's
-   pair, the gate's outcome, and yes or no to the plan's Phase 1. "No, `.tool-versions`
-   alone stays the pin" is a possible answer. Needs step 1.
+   pair, the gate's outcome in the shell, what was awkward, yes or no to the plan's
+   Phase 1, and a recommendation on the plan's question 1. "No, `.tool-versions` alone
+   stays the pin" is a possible answer. Needs step 1.
    Read first, in the tutorial: [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
 3. **(operator; need)** Run the gate on your own machine and say what
    happened. After step 1, in each of `core/`, `gui/` and `tui/`: `mix deps.get`, then
