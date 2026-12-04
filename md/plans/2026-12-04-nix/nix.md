@@ -30,7 +30,8 @@ Nothing here has been run. Nothing in `core/`, `gui/` or `tui/` would know about
 
 ## Why this exists
 
-Kind: **need** for Phases 0 and 1, from facts in this repository. **Exploration** for
+Kind: **experiment** for Phase 0, a question with a gate that may end in "no" (step 2 of
+`next.md`). **Need** for Phase 1, from facts in this repository. **Exploration** for
 Phases 2 to 4: the operator asked what Nix could do for Stratta after reading the NixOS
 26.11 release and its Hacker News thread, and no use of Stratta has needed them. Read at
 `028ad68`; nothing was run.
@@ -67,14 +68,14 @@ Phases 2 to 4: the operator asked what Nix could do for Stratta after reading th
 
 ## Phases
 
-### Phase 0: does Nixpkgs carry what Stratta needs? (agent; small; after step 1)
+### Phase 0: does Nixpkgs carry what Stratta needs? (agent; experiment; small; step 2 of `next.md`)
 
 On any machine with Nix and access to Hex:
 
 1. Find the Nixpkgs attributes for Erlang/OTP 29 and Elixir 1.20 (for example
    `beam.packages.erlang_29.elixir_1_20`) and the exact versions they give. Compare
    them with the pair step 1 writes into `.tool-versions`.
-2. Write a first `flake.nix` with a development shell holding those two, git, a C
+2. On a branch, write a first `flake.nix` with a development shell holding those two, git, a C
    compiler toolchain, `make`, Python 3 and `gh`, and lock it.
 3. In that shell, in each of `core/`, `gui/` and `tui/`: `mix deps.get` and the gate's
    four commands, none of them piped.
@@ -97,7 +98,7 @@ stops here and `.tool-versions` alone stays the pin. "No" is a possible answer.
 - How `flake.nix` and `.tool-versions` stay in step is question 1.
 
 **Done when** CI's run is green through the shell, its control fails every check, and the
-operator has run the gate through the shell on his Mac (step 2's run, done that way).
+operator has run the gate through the shell on his Mac (step 3's run, done that way).
 
 ### Phase 2: the Mjolnir VM gets its tools from the flake (exploration; needs Phase 1 and the Mjolnir plan's Phase 1)
 
@@ -156,9 +157,7 @@ which places isolation with the environment, outside this repository.
    files naming the same versions. Choices: keep both, with a CI check that they agree;
    let the flake be the pin and keep `.tool-versions` only for machines without Nix; or
    no flake, if Phase 0 says no.
-2. **Is Phase 0 a step in `next.md`?** This plan places it after step 1, not inside it,
-   so that step 1 does not wait on Nix. Whether it goes in, and where, is yours.
-3. **Nix on the Mac.** Phase 1 is done when the gate has run through the shell on your
+2. **Nix on the Mac.** Phase 1 is done when the gate has run through the shell on your
    Mac, which needs Nix installed there. Is that acceptable?
 
 ## Findings

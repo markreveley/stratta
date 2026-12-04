@@ -73,13 +73,13 @@ cited below as *issue, item N*. The fixes are
 
 | item | how | result at `f102429` | at `3c752b5` |
 |---|---|---|---|
-| The grant planned for step 19 is unforgeable by an agent | read | did not hold: an agent running as the operator can read a 0600 file | did not hold. Issue, item 10 |
+| The grant planned for step 20 is unforgeable by an agent | read | did not hold: an agent running as the operator can read a 0600 file | did not hold. Issue, item 10 |
 | Each slot of the planned decision record can be filled | read | did not hold for who answered, requests across a restart, and requests nobody answered | did not hold. Issue, item 11 |
 | The app-first plan states what the app can do without a login | read | did not hold | did not hold. Issue, item 12 |
 | The README names every agent the pinned Harness supports | read | did not hold: Oh My Pi missing | did not hold. Issue, item 13 |
 | The choice-requests plan lists every request status | read | did not hold: `expired` missing | did not hold. Issue, item 14 |
 | What `state.md`, the adversarial-boundaries plan and the Habitat analysis say of today's code | read, each statement against the code | held | not rechecked |
-| Step 28's prediction that `terminate/2` does not run | run | held: both cases fail | held |
+| Step 29's prediction that `terminate/2` does not run | run | held: both cases fail | held |
 
 ## Fixes that followed
 

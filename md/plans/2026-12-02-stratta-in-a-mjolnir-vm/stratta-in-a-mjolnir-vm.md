@@ -198,7 +198,7 @@ These become `(operator)` steps when they come up.
 - One VM for each thread, or one VM for each project?
 - Install Codex and Antigravity beside Claude Code in Phase 1, item 6, before the
   snapshot? Raised on 2026-12-02: a second agent from another maker is how the first
-  OpenSpec change is read (step 3 of `next.md`), and the VM as planned has one agent.
+  OpenSpec change is read (step 4 of `next.md`), and the VM as planned has one agent.
 - Save a second snapshot after signing in, so that a new VM needs no sign-in? Safety
   rule 1 advises against it, as its drafter's suggestion. The operator said on
   2026-12-02 that he knows the server's owner and is not worried about the disk being

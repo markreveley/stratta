@@ -28,7 +28,7 @@ the code or another document here contradicts.
 
 - **Location.** `thread_server.ex`: `terminate/2`, and `init/1`, which does not trap
   exits. The same finding as [the terminate issue](2026-11-27-thread-server-terminate.md),
-  now run, and step 28 of `next.md`.
+  now run, and step 29 of `next.md`.
 - **Observed.** 1.5 s after `Threads.delete_thread/1` the harness session was still
   `:idle` and three `demo_acp.py` processes were running. A notice added inside the
   400 ms save delay was not on disk after the supervisor stopped the server.
@@ -46,7 +46,7 @@ the code or another document here contradicts.
 - **Observed.** `thread.approve` with `"decision": "reject"` returned
   `"decision": "approve"`, and the demo agent wrote its file.
 - **Why it matters.** The rule that a failure never approves is stated in the plans. A
-  client in a second language (step 16) and options on a request (step 21) make a
+  client in a second language (step 17) and options on a request (step 22) make a
   mistyped or unknown value more likely. The app sends only `approve` or `deny`.
 
 ## 4. Threads created at the same moment share a slot, and one folder becomes several projects (run)
@@ -121,16 +121,16 @@ the code or another document here contradicts.
   app runs that configuration. Nothing checks the Host header either. Whether a browser
   today lets a page re-pointed at `127.0.0.1` reach it was not tested.
 
-## 10. The grant in step 19 is called unforgeable, and the agent can read it (read)
+## 10. The grant in step 20 is called unforgeable, and the agent can read it (read)
 
 - **Location.** [`delegated-authority.md`](../plans/2026-11-25-delegated-authority/delegated-authority.md),
   *The order of work*, item 1: "An unforgeable local grant. A secret in the data
-  directory, mode 0600 ... Closes the documented hole". Step 19 of `next.md` repeats it
-  and ends when step 15's two reproductions are refused.
+  directory, mode 0600 ... Closes the documented hole". Step 20 of `next.md` repeats it
+  and ends when step 16's two reproductions are refused.
 - **Contradicted by.** The hole is a process running as the operator, and such a process
   can read a file of the operator's with mode 0600. The adversarial-boundaries plan
   already lists `read-secret`, reading the grant secret, as a behaviour to test.
-- **Why it matters.** Step 19's exit test can pass while one `cat` reopens the hole. What
+- **Why it matters.** Step 20's exit test can pass while one `cat` reopens the hole. What
   Phase 1 delivers is narrower: it stops accidents and other accounts. How to word that
   is the operator's.
 

@@ -1,6 +1,6 @@
 # Tasks
 
-How this change is built is step 3 of `next.md`: one agent builds it in a Stratta
+How this change is built is step 4 of `next.md`: one agent builds it in a Stratta
 thread, a second agent from another maker tries to break it in another thread, and the
 operator answers every request. `review-brief.md` in this folder is what the second
 agent is given.

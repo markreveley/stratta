@@ -25,9 +25,9 @@ design commitments:
 2. A project skill, `verify-stratta`, that starts a daemon from an empty data folder,
    drives it with the demo agent through `stratta`, keeps the evidence, and comes with a
    map of the features it can drive.
-3. One step added to step 3's review loop: each finding is rerun before it is acted on.
+3. One step added to step 4's review loop: each finding is rerun before it is acted on.
 4. Three questions for the operator: a scale for how sure a claim is; a fixed form for
-   `(operator)` steps; and, if step 33 adopts a model, a record of which code it covers.
+   `(operator)` steps; and, if step 34 adopts a model, a record of which code it covers.
 5. A note for the graphs plan, whose Phase 2 already runs one prompt on two agents:
    what pstack's bake-off and adversarial review would add there.
 
@@ -42,20 +42,20 @@ from cursor/plugins at `4d76584`. None of pstack's skills was run.
   [design commitment 5](../../docs/design-commitments.md#5-no-comments-in-the-code) say
   the code carries no comments. `.github/workflows/ci.yml` runs two compiles, the format
   check and the tests, and nothing that looks for a comment. The same is true of the
-  tutorial's checks and of `mix credo`, which step 5 already plans to add. Nobody has
+  tutorial's checks and of `mix credo`, which step 6 already plans to add. Nobody has
   listed which rules have a check and which rely on an agent reading `AGENTS.md`. pstack's
   `correct` skill keeps exactly that table, with the rule "prove each check fails on a
   real past mistake". This repository has the real past mistake for the comments rule:
   the 169 comments that commit `1c021fb` removed are still in its parent.
 - **No scripted way to drive Stratta.** The adversarial review
   ([the audit](../../audits/2026-11-27-adversarial-review.md)) drove the daemon with the
-  demo agent by hand. Step 37's fixes, step 3's spike and any later review need the same
+  demo agent by hand. Step 38's fixes, step 4's spike and any later review need the same
   driving again. pstack's `create-verification-skill` writes a project skill that launches
   the real app from an empty state, checks it is worth driving, drives each mapped feature
   as a user would, keeps the evidence and cleans up only what it started. Stratta can
   give a daemon its own data folder: `Stratta.Store` and the terminal client both read
   `STRATTA_DATA_DIR` (read, not run), so a driven daemon need not touch `~/.stratta`.
-- **Findings acted on without a rerun.** Step 3's `review-brief.md` already asks the
+- **Findings acted on without a rerun.** Step 4's `review-brief.md` already asks the
   second reader for a failing test or an exact input and its output. pstack's
   `interrogate` adds one step after that: whoever acts on a finding reruns its command
   first, keeps it only if the failure shows, and counts what was dropped and why. Group 3
@@ -93,7 +93,7 @@ size and threshold below is the drafting agent's suggestion
    comments that commit removed; on a branch with one comment seeded into each app, it
    must fail on all three. The control is written up in `md/tested/`.
 4. **What it leaves.** Each other rule with no check is a line in the table and, if a
-   check is worth building, a step. The tutorial's checks and credo are already step 5.
+   check is worth building, a step. The tutorial's checks and credo are already step 6.
 
 ### Phase 2: `verify-stratta` (need; medium; needs a session that runs Mix)
 
@@ -119,17 +119,17 @@ real commands and no placeholders:
 
 Done when the skill has been followed once end to end, driving one mapped feature, and
 the evidence is still there after cleanup. Its control: the same feature driven on a
-branch where a fix from step 37 is reverted must fail. Until step 37 lands, use the
+branch where a fix from step 38 is reverted must fail. Until step 38 lands, use the
 defect as it stands and expect the failure. After this, the adversarial review's
 reproductions become the skill's journeys, and a later review reruns them.
 
-### Phase 3: rerun each finding before acting on it (need; small; before step 3)
+### Phase 3: rerun each finding before acting on it (need; small; before step 4)
 
 In group 3 of `openspec/changes/answer-only-waiting-requests/tasks.md`: before a finding
 is settled, rerun its command or test on the change's branch. Keep it only if the failure
 shows and breaks the spec. Write in the report how many findings were dropped and why. The
 change goes through `/openspec-update-change`, and `openspec validate --strict` is run
-again. If step 8 picks a second reader, the same rule goes into what it decides.
+again. If step 9 picks a second reader, the same rule goes into what it decides.
 
 ### Phase 4: a scale for how sure a claim is (the operator's question)
 
@@ -145,9 +145,9 @@ steps instead of "run" or "read"?
 If yes, it is a term for `md/glossary/`, and the rule in `AGENTS.md` names it. If no,
 nothing changes.
 
-### Phase 5: a coverage record for a model (the operator's question; waits on step 33)
+### Phase 5: a coverage record for a model (the operator's question; waits on step 34)
 
-If step 33 adopts a model layer, or step 4 adopts PropertyDamage, the skill that reruns
+If step 34 adopts a model layer, or step 5 adopts PropertyDamage, the skill that reruns
 the model records which files and functions each property covers, and the commit at which
 someone last confirmed the model matches them. A later agent compares that commit with the
 covered files' history and sees when the model may have drifted. pstack's
@@ -159,7 +159,7 @@ Nothing to build until a model exists.
 Should every `(operator)` step give, in this order: the decision; the agent's pick; the
 evidence for the pick; the risk; and, for a choice between options, what each option gains
 and costs? pstack's `ketchup` uses this form so that a call can be made from the reply
-alone. Steps 6, 7 and 38 give the options; only step 8 says which one its analysis
+alone. Steps 7, 8 and 39 give the options; only step 9 says which one its analysis
 recommends. If yes, one line in `AGENTS.md` under
 *This repo's own rules*.
 
@@ -178,16 +178,16 @@ would add three things, for whoever does that phase to weigh:
   rubric beside the operator, and a base picked with the best parts of the others grafted
   in by hand. The graphs plan reports pass or fail only.
 - **The reverse shape** (`interrogate`): one diff given to several agents to break,
-  keeping only findings a rerun shows. That is step 3's second reader with more than one
+  keeping only findings a rerun shows. That is step 4's second reader with more than one
   reader.
 
 ## What it waits on
 
 - Phase 1: nothing.
-- Phase 2: a session that can run Mix and start the daemon. Its control uses step 37.
-- Phase 3: nothing; best before step 3.
+- Phase 2: a session that can run Mix and start the daemon. Its control uses step 38.
+- Phase 3: nothing; best before step 4.
 - Phases 4 and 6: the operator.
-- Phase 5: steps 33 and 4.
+- Phase 5: steps 34 and 5.
 - Phase 7: nothing; it bears on the graphs plan's Phase 2.
 
 ## Not in scope
