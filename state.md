@@ -190,10 +190,12 @@ updated: 2026-12-04
 
 Steps 1 to 9 are about how Stratta is specified and verified and sit ahead of the rest
 by the operator's direction: the versions, the gate on his machine, the first spec built
-with Stratta and read by a second agent, then the rest of the method. Until they are in
-place the terminal client in an ordinary terminal is the only front end the work needs.
-Steps 10 and 11 put Stratta in a Mjolnir VM, an exploration that comes after them, also by
-his direction. For the others, the order of `next.md` is the dependency graph: each step comes after everything it needs and nowhere
+with Stratta and read by a second agent, then the rest of the method. Step 4 runs every
+link of the method once, thin, each with a done state agreed before it starts
+([ARCHITECTURE D10](md/governance/ARCHITECTURE.md#d10-the-whole-method-runs-once-thin-on-the-first-change-before-mjolnir)).
+Until they are in place the terminal client in an ordinary terminal is the only front end
+the work needs. Steps 10 and 11 put Stratta in a Mjolnir VM, an exploration that comes
+after them and needs step 4, also by his direction. For the others, the order of `next.md` is the dependency graph: each step comes after everything it needs and nowhere
 later. Where two steps do not constrain each other, the operator's direction decides. The
 direction: the operator's host terminal, Rex first, is the environment, and Stratta is a
 guest in it ([`md/plans/2026-11-26-composed-surfaces/composed-surfaces.md`](md/plans/2026-11-26-composed-surfaces/composed-surfaces.md)). An agent's own

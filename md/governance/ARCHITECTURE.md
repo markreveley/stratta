@@ -247,3 +247,22 @@ the operator accepts it (repo-template R27).
   still step 9 of `next.md`, and this change's report is evidence for it.
 - Proposed in conversation with a drafting agent and decided by the operator.
 
+### D10. The whole method runs once, thin, on the first change, before Mjolnir
+
+*accepted · 2026-12-04*
+
+- The first change (D9) carries every link of the method, each as thin as will work:
+  the decision behind it, recorded where the operator's decisions are kept; its spec;
+  the roles of the agents that build and read it; the size of a commit; a reading by a
+  second model; and verification. Each link gets a done state, agreed with the operator
+  before the link starts. The link that run shows to be weakest is the one thickened
+  next.
+- Work on Mjolnir (D7) starts after that run, not alongside it. Verification comes
+  before Mjolnir, and the method comes before verification can be trusted.
+- The alternative was to finish each link on its own before starting the next. It lost
+  because a link is built ahead of use that way, which design commitment 3 warns about.
+  The other alternative, Mjolnir first so that it could be shown sooner, lost on the
+  order above; the operator accepted that it may cost a demonstration planned for the
+  week of December 7.
+- Proposed in conversation with a drafting agent and decided by the operator.
+

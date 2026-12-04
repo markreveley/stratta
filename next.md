@@ -69,10 +69,17 @@ updated: 2026-12-04
      can be started on the first thread's branch has not been checked; if it cannot,
      the second thread reads the diff from `stratta diff`.
    - Group 3 of `tasks.md`: each finding settled, the gate, the push, CI's run read.
-   No agent answers a request, so the hole in step 16 is not in play. Done when the
-   change is archived, and a report in `md/tested/` says what the spike showed about
-   the method: what OpenSpec added, what the second agent found that the gate did not,
-   and what was awkward in Stratta. That report is evidence for step 9. Needs step 3.
+   No agent answers a request, so the hole in step 16 is not in play.
+   This run carries the whole method, thin ([ARCHITECTURE D10](md/governance/ARCHITECTURE.md#d10-the-whole-method-runs-once-thin-on-the-first-change-before-mjolnir)).
+   Before it starts, the operator agrees a done state for each link, which the drafting
+   agent proposes: the decision behind the change, written down where the operator
+   keeps his decisions; the spec; the two agents' roles (who builds, who reads, who
+   settles a finding); how much one commit holds; the second model's reading; and what
+   verifies the result beyond the gate. Done when the change is archived, every link's
+   done state is met or its miss is written down, and a report in `md/tested/` says what
+   the run showed about the method: what OpenSpec added, what the second agent found
+   that the gate did not, what was awkward in Stratta, and which link is weakest. That
+   report is evidence for step 9. Needs step 3.
    Read first, in the tutorial: [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Authority: from reaching the socket to holding a grant](md/docs/tutorial/source/tutorial.md#29-authority-from-reaching-the-socket-to-holding-a-grant); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
 5. **(agent, blocked on operator; experiment)** Try PropertyDamage on the daemon and say
    whether to use it. Background:
@@ -145,7 +152,8 @@ updated: 2026-12-04
    gives the order and most of the commands; none has been run. Ask the operator for a yes
    before starting the first VM, because the server is shared. Save the snapshot before
    any login. Needs a session on the operator's Mac, where `mj` is signed in. Done when a
-   second VM, started from the snapshot, runs a demo thread. Step 11 needs this. It also
+   second VM, started from the snapshot, runs a demo thread. Step 11 needs this. Needs
+   step 4: Mjolnir comes after the method's first run ([ARCHITECTURE D10](md/governance/ARCHITECTURE.md#d10-the-whole-method-runs-once-thin-on-the-first-change-before-mjolnir)). It also
    gives a machine with the versions Stratta requires.
    Read first, in the tutorial: [Files, shells, hosts and environments](md/docs/tutorial/source/tutorial.md#35-files-shells-hosts-and-environments).
 11. **(operator; exploration)** Phase 2 of the same plan: start a VM from the snapshot,
