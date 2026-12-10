@@ -404,7 +404,7 @@ updated: 2026-12-10
     five named files. The choices: leave them in `md/docs/`; rewrite them as
     `md/governance/POLICY.md`, numbered P1 to P4 with what checks each, and repoint the
     plans that cite them; or split them, since commitments 1 and 2 read as design and 3
-    and 4 as rules. Numbered last so that no other step's number changes. Nothing waits
+    and 4 as rules. Nothing waits
     on it.
 34. **(agent, blocked on operator; need)** Run the tutorial's labs and its restart check on
     the versions Stratta requires: `sh md/docs/tutorial/scripts/run_labs.sh` and
@@ -412,8 +412,7 @@ updated: 2026-12-10
     Both have only run on Elixir 1.14.0 with Erlang/OTP 25. Watch for new compiler
     warnings in the exercise files, and run `solutions/02_supervision.exs` a few dozen
     times: one early run did not report a clean pass and its output was lost, and 200
-    later runs never repeated it. Numbered after the others so that no step's number
-    changes.
+    later runs never repeated it.
 35. **(agent; need)** The tutorial's open items, most useful first. Each says what was not
     done.
     - Part 8 describes the gate and CI and nothing else of the method Stratta is now
@@ -449,7 +448,7 @@ updated: 2026-12-10
     now; TLA+; or Veil written by hand. If Quint, say which subsystem: the timeline,
     which the trial modelled, or requests and answers across clients, where two things
     can happen in either order. It does not replace step 5, whose result it is meant to
-    be compared with. Numbered after the others so that no step's number changes. Nothing
+    be compared with. Nothing
     waits on it.
     Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
 37. **(operator; exploration)** Decide who accepts a change to a requirement. Section 5.2
@@ -491,7 +490,7 @@ updated: 2026-12-10
       in its second clause), and whether the review keeps the file name `review.md`, which
       the archive gives its weekly reviews.
     Best done before step 6's Phase 2 and before steps 36 and 37 are decided, since it
-    bears on all three. Numbered after the others so that no step's number changes.
+    bears on all three.
     Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
 39. **(operator; exploration)** Decide whether Stratta gets a graph of its own code, and
     what for. The `code-graph-stratta-beatcode-lean` analysis, in the archive repo and
@@ -515,7 +514,7 @@ updated: 2026-12-10
     step 6 and `state.md` say it cannot; the app reaches the core by direct calls and no
     named operation, which bears on step 19's protocol document; `ping` and
     `thread.draft_pr` have no caller by name; and ctags gives no last line for an Elixir
-    function. Numbered after the others so that no step's number changes. Nothing waits
+    function. Nothing waits
     on it.
     Read first, in the tutorial: [PubSub: topics and subscribers](md/docs/tutorial/source/tutorial.md#13-pubsub-topics-and-subscribers); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Traces and measures](md/docs/tutorial/source/tutorial.md#27-traces-and-measures).
 40. **(agent; experiment)** The two parts of
@@ -536,8 +535,7 @@ updated: 2026-12-10
     with one statement: *judgment that a pipeline relies on is kept as checks shown able
     to fail; a judge's findings advise until they become one.* A judge here is a model
     asked to review or grade work. The choices: add it as doctrine; write it into the
-    verification-gaps plan instead; or leave it. Nothing waits on it. Numbered last so
-    that no step's number changes.
+    verification-gaps plan instead; or leave it. Nothing waits on it.
 42. **(agent; need)** The parts of
     [`md/plans/2026-12-03-pstack-borrowings/pstack-borrowings.md`](md/plans/2026-12-03-pstack-borrowings/pstack-borrowings.md)
     that need nothing. The plan takes from pstack, a set of agent skills in Cursor's
@@ -551,6 +549,5 @@ updated: 2026-12-10
       is settled, and count what was dropped. Best done before step 4.
     Phase 2, a skill that drives a daemon with the demo agent, needs a session that runs
     Mix; its control uses step 10. Phases 4 and 6 are questions for the operator, Phase 5
-    waits on step 36, and Phase 7 is a note for the graphs plan's Phase 2. Numbered
-    last so that no step's number changes.
+    waits on step 36, and Phase 7 is a note for the graphs plan's Phase 2.
     Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
