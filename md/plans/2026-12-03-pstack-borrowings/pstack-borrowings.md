@@ -27,7 +27,7 @@ design commitments:
    map of the features it can drive.
 3. One step added to step 4's review loop: each finding is rerun before it is acted on.
 4. Three questions for the operator: a scale for how sure a claim is; a fixed form for
-   `(operator)` steps; and, if step 34 adopts a model, a record of which code it covers.
+   `(operator)` steps; and, if step 36 adopts a model, a record of which code it covers.
 5. A note for the graphs plan, whose Phase 2 already runs one prompt on two agents:
    what pstack's bake-off and adversarial review would add there.
 
@@ -49,7 +49,7 @@ from cursor/plugins at `4d76584`. None of pstack's skills was run.
   the 169 comments that commit `1c021fb` removed are still in its parent.
 - **No scripted way to drive Stratta.** The adversarial review
   ([the audit](../../audits/2026-11-27-adversarial-review.md)) drove the daemon with the
-  demo agent by hand. Step 38's fixes, step 4's spike and any later review need the same
+  demo agent by hand. Step 10's fixes, step 4's spike and any later review need the same
   driving again. pstack's `create-verification-skill` writes a project skill that launches
   the real app from an empty state, checks it is worth driving, drives each mapped feature
   as a user would, keeps the evidence and cleans up only what it started. Stratta can
@@ -119,7 +119,7 @@ real commands and no placeholders:
 
 Done when the skill has been followed once end to end, driving one mapped feature, and
 the evidence is still there after cleanup. Its control: the same feature driven on a
-branch where a fix from step 38 is reverted must fail. Until step 38 lands, use the
+branch where a fix from step 10 is reverted must fail. Until step 10 lands, use the
 defect as it stands and expect the failure. After this, the adversarial review's
 reproductions become the skill's journeys, and a later review reruns them.
 
@@ -145,9 +145,9 @@ steps instead of "run" or "read"?
 If yes, it is a term for `md/glossary/`, and the rule in `AGENTS.md` names it. If no,
 nothing changes.
 
-### Phase 5: a coverage record for a model (the operator's question; waits on step 34)
+### Phase 5: a coverage record for a model (the operator's question; waits on step 36)
 
-If step 34 adopts a model layer, or step 5 adopts PropertyDamage, the skill that reruns
+If step 36 adopts a model layer, or step 5 adopts PropertyDamage, the skill that reruns
 the model records which files and functions each property covers, and the commit at which
 someone last confirmed the model matches them. A later agent compares that commit with the
 covered files' history and sees when the model may have drifted. pstack's
@@ -159,7 +159,7 @@ Nothing to build until a model exists.
 Should every `(operator)` step give, in this order: the decision; the agent's pick; the
 evidence for the pick; the risk; and, for a choice between options, what each option gains
 and costs? pstack's `ketchup` uses this form so that a call can be made from the reply
-alone. Steps 7, 8 and 39 give the options; only step 9 says which one its analysis
+alone. Steps 7, 8 and 11 give the options; only step 9 says which one its analysis
 recommends. If yes, one line in `AGENTS.md` under
 *This repo's own rules*.
 
@@ -184,10 +184,10 @@ would add three things, for whoever does that phase to weigh:
 ## What it waits on
 
 - Phase 1: nothing.
-- Phase 2: a session that can run Mix and start the daemon. Its control uses step 38.
+- Phase 2: a session that can run Mix and start the daemon. Its control uses step 10.
 - Phase 3: nothing; best before step 4.
 - Phases 4 and 6: the operator.
-- Phase 5: steps 34 and 5.
+- Phase 5: steps 36 and 5.
 - Phase 7: nothing; it bears on the graphs plan's Phase 2.
 
 ## Not in scope

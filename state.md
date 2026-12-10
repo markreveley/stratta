@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 
 # State
@@ -53,8 +53,8 @@ updated: 2026-12-04
   worktrees, though the app says no files are deleted; agent text reaches the terminal
   with its escape sequences. The audit is
   [`md/audits/2026-11-27-adversarial-review.md`](md/audits/2026-11-27-adversarial-review.md). The fixes are
-  [the review-fixes plan](md/plans/2026-12-03-review-fixes/review-fixes.md): step 38, and the
-  operator's choices in step 39.
+  [the review-fixes plan](md/plans/2026-12-03-review-fixes/review-fixes.md): step 10, and the
+  operator's choices in step 11.
 - Proposed, nothing built:
   [the verification-gaps plan](md/plans/2026-12-03-verification-gaps/verification-gaps.md),
   five things on verification no other plan covers: a report of weakened checks, races,
@@ -81,7 +81,7 @@ updated: 2026-12-04
   accounted for in every plane of Stratta. He holds it as possibly wrong or contrived.
   It is quoted in the Habitat analysis and in the adversarial-boundaries plan, and the
   order of `next.md` does not depend on it.
-- Nothing has been run against the direction. Unverified, and all part of step 12: that
+- Nothing has been run against the direction. Unverified, and all part of step 14: that
   a LiveView page behaves inside terminal-browser; how Rex shows Stratta's OSC 7501
   reports; that terminal-browser's `--split` works inside Rex.
 - Read and not run: terminal-browser and PixelGUI (source at `690f59f`); Rex and QIP
@@ -115,7 +115,7 @@ updated: 2026-12-04
   snapshot. The operator chose the route
   ([ARCHITECTURE D7](md/governance/ARCHITECTURE.md#d7-the-first-thread-in-a-vm-is-a-whole-stratta-inside-it));
   the phases in [the plan](md/plans/2026-12-02-stratta-in-a-mjolnir-vm/stratta-in-a-mjolnir-vm.md) are the drafting agent's.
-  Steps 10 and 11. The facts it rests on are in its *What is known*.
+  Steps 12 and 13. The facts it rests on are in its *What is known*.
 - The tutorial on this repository is in `md/docs/tutorial/`: eight parts, 41 sections, a
   glossary and seven labs. Each step in `next.md` links to the sections to read first,
   and the tutorial keeps no table of steps. Run against the current code and
@@ -126,7 +126,7 @@ updated: 2026-12-04
   steps or the three newest plans. It holds no step numbers: its source names a step by a key and the number
   is looked up in `next.md` when the pages are built, so after a step is added or moved
   it needs `make_diagrams.py` and `build.py` run again, and `check_next.py` says so.
-  Its open items are steps 32 and 33.
+  Its open items are steps 34 and 35.
 - The method for building Stratta is PropertyDamage's, whole, by the operator's decision
   ([the plan](md/plans/2026-11-28-adopt-propertydamage-method/adopt-propertydamage-method.md),
   accepted; the analyses behind it are
@@ -168,7 +168,7 @@ updated: 2026-12-04
   OpenSpec tool, pins Elixir 1.20.1 on Erlang/OTP 27.3.4, and ships a skill that
   interviews the user and generates a model.
 - Decisions that wait on the operator: steps 7 to 9, each with an analysis written to be
-  decided without the code; steps 30 and 31; and steps 34 and 35, which rest on the
+  decided without the code; steps 32 and 33; and steps 36 and 37, which rest on the
   architecture proposal.
 - There are five design commitments. The fifth is no comments in the code. The code of
   the three apps has none: 169 comment lines were removed and their text is in
@@ -177,7 +177,7 @@ updated: 2026-12-04
 - The layout is repo-template's, synced at the commit in
   [`md/docs/repo-template-sync.md`](md/docs/repo-template-sync.md), and its check
   passes. `openspec/` at the root is the one declared exception to it. The design commitments
-  are in `md/docs/`; whether they become a governing document is step 31. The licence is
+  are in `md/docs/`; whether they become a governing document is step 33. The licence is
   Apache 2.0, in `LICENSE`, by the operator's decision; no file carries a copyright
   notice with a name.
 - git: everything is committed and pushed on `main`. Two branches on the remote are
@@ -194,7 +194,7 @@ with Stratta and read by a second agent, then the rest of the method. Step 4 run
 link of the method once, thin, each with a done state agreed before it starts
 ([ARCHITECTURE D10](md/governance/ARCHITECTURE.md#d10-the-whole-method-runs-once-thin-on-the-first-change-before-mjolnir)).
 Until they are in place the terminal client in an ordinary terminal is the only front end
-the work needs. Steps 10 and 11 put Stratta in a Mjolnir VM, an exploration that comes
+the work needs. Steps 12 and 13 put Stratta in a Mjolnir VM, an exploration that comes
 after them and needs step 4, also by his direction. For the others, the order of `next.md` is the dependency graph: each step comes after everything it needs and nowhere
 later. Where two steps do not constrain each other, the operator's direction decides. The
 direction: the operator's host terminal, Rex first, is the environment, and Stratta is a
@@ -210,14 +210,14 @@ a question to look into; an **exploration** is built because the operator wants 
 the idea. The label describes a step and does not rank it. The order, the phases and any
 limit in the plans are suggestions drafted by agents; the operator decides
 ([operator.md](md/docs/operator.md)). Nothing here has been used in real work yet, so after
-steps 1 to 14 it is worth the operator looking over the rest of the list again.
+steps 1 to 16 it is worth the operator looking over the rest of the list again.
 
 ### Not scheduled
 
 Not scheduled, by the operator's decision: the reviewer agent, all of
 [`md/plans/2026-11-25-agent-approver/agent-approver.md`](md/plans/2026-11-25-agent-approver/agent-approver.md). The operator finds requests from
 coding agents appropriate and informative. It may return if unattended work changes
-that. It would need steps 15, 23 and 27.
+that. It would need steps 17, 25 and 29.
 
 Follow-up, not scheduled: the app as an environment. [`md/plans/2026-11-25-gui-first/gui-first.md`](md/plans/2026-11-25-gui-first/gui-first.md)
 Phases 1 to 6 (notifications and following, the command language and the command bar, the
@@ -227,9 +227,9 @@ Phases 2 and 3 of the behaviour-shaped-UI plan (the palette, which that plan bui
 the app-first plan's command language). They return once the host-terminal direction has
 been used (what counts as used is the operator's to say), and the first reason to return is to test that direction against a front end
 that hosts everything itself. Three parts of the app-first plan are not waiting: its
-Design 1, everything the app does going through `Stratta.API`, is what step 17's protocol
-document assumes of every client; its protocol version is built in step 17; and its login
-is the grant in step 20. Also unscheduled, until a reason is met in use: Phases 5 and 6
+Design 1, everything the app does going through `Stratta.API`, is what step 19's protocol
+document assumes of every client; its protocol version is built in step 19; and its login
+is the grant in step 22. Also unscheduled, until a reason is met in use: Phases 5 and 6
 of the composed-surfaces plan, a view that is not a page and the spike on a guest inside
 the viewer.
 
@@ -251,25 +251,25 @@ hold unless a thread runs somewhere the daemon does not, which would put this pl
 front of others. That is an argument, not a decision.
 
 Not scheduled, waiting on the operator: [`md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md`](md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md).
-Whether it enters `next.md`, and where, is step 30, the operator's. Its Phase 0 needs nothing: a
+Whether it enters `next.md`, and where, is step 32, the operator's. Its Phase 0 needs nothing: a
 scripted agent that misbehaves on purpose, and tests that record which boundaries hold
-today, with no fixes. It includes step 16's two reproductions and reuses them if step 16
+today, with no fixes. It includes step 18's two reproductions and reuses them if step 18
 is done first. Its Phase 4 spike belongs in the same sitting as Phase 0 of the
 thread-environments plan.
 
 Every other phase of every plan, each waiting on a finding or a decision that does not
 exist yet: Phases 1 to 4 of the code-mode plan, which wait for an orchestrating model;
-Phases 2 and 4 of the pane-threads plan, its Phase 3 being superseded by step 15; Phase 4 of
+Phases 2 and 4 of the pane-threads plan, its Phase 3 being superseded by step 17; Phase 4 of
 the policy plan, the assessment of letting a Jido runtime own the thread; Phases 3 and 4 of
 the telemetry plan, which need their measures defined tightly enough to test; Phases 4 and
 5 of the behaviour-shaped-UI plan; Phase 4 of the claim-graph plan and Phases 4 and 5 of
-the context-queries plan, which wait on step 25's result; Phases 3 and 4 of the
+the context-queries plan, which wait on step 27's result; Phases 3 and 4 of the
 delegated-authority plan, the external verifier and signed answers; Phase 4 of the choice-requests plan, the declared space, which waits
-on step 26; Phases 1 to 3 of the remote-access plan, which wait on step 28; Phases 2 to 4
-of the event-log plan, the file of events, which wait on what step 13's Phase 0 says an
+on step 28; Phases 1 to 3 of the remote-access plan, which wait on step 30; Phases 2 to 4
+of the event-log plan, the file of events, which wait on what step 15's Phase 0 says an
 evidence id should point at; and Phases 1 to 3 of the graphs plan (a thread's outcome
 and a check, a first graph of two threads written by hand, and the choice of how graphs
-are run), which wait on its Phase 0 in step 15 and on the operator.
+are run), which wait on its Phase 0 in step 17 and on the operator.
 
 ## Environment facts
 

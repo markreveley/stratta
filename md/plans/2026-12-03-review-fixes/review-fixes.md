@@ -23,11 +23,11 @@ Each fix ships with a test shown failing against the code before the change, as
 Kind: **need**. Every code item was run against the demo agent at `3c752b5` except where
 the issue says read. Three of them sit under work that `next.md` schedules:
 
-- Step 13's decision record reads the stored timeline and the thread's session. Items 1
+- Step 15's decision record reads the stored timeline and the thread's session. Items 1
   and 2 are defects in both.
-- Step 17's protocol and step 22's options add clients and answer values that item 3
+- Step 19's protocol and step 24's options add clients and answer values that item 3
   turns into approvals.
-- Step 29 is item 2, unrun. This plan's Phase 1 runs it and fixes it.
+- Step 31 is item 2, unrun. This plan's Phase 1 runs it and fixes it.
 
 The order of the phases and the split between them are the drafting agent's. Which
 fixes count as having one right answer is a judgment the operator can overrule.
@@ -38,8 +38,8 @@ fixes count as having one right answer is a judgment the operator can overrule.
 
 One commit each, each with its failing test first, the gate run, CI read.
 
-1. **A stopped thread ends its session and saves (item 2, and step 29).** The two tests
-   step 29 names, and one for a thread process that crashes. Start the session with
+1. **A stopped thread ends its session and saves (item 2, and step 31).** The two tests
+   step 31 names, and one for a thread process that crashes. Start the session with
    `owner:` set to the thread's process; trap exits so that `terminate/2` saves. Check
    what Harness does on `owner:` exit before relying on it: read at `891e09b`, not run.
 2. **A restarted thread resumes (item 1).** Record `provider_session_id` when the
@@ -56,7 +56,7 @@ One commit each, each with its failing test first, the gate run, CI read.
 5. **Agent text is cleaned on every path the terminal draws (item 7).** One cleaning
    function in `Stratta.TUI.Render`, the one `Status.clean/2` already is, applied
    wherever agent text is drawn, and to the title given to the opener. The test is the
-   review's string through every item kind and the dashboard. Step 21's hyperlinks
+   review's string through every item kind and the dashboard. Step 23's hyperlinks
    follow this and use the same function.
 6. **The data directory is private, and the development app checks origin (item 9).**
    Create `~/.stratta` with mode 0700 and its files with 0600, and tighten an existing
@@ -64,12 +64,12 @@ One commit each, each with its failing test first, the gate run, CI read.
    default (the endpoint's own host) applies. The second is read, not run: start the app
    and check that the page still connects before pushing.
 
-Done when all six are on `main` with their tests, CI is green, step 29 is marked done,
+Done when all six are on `main` with their tests, CI is green, step 31 is marked done,
 and the issue's items 1 to 4, 7 and the two halves of 9 are marked fixed.
 
 ### Phase 2: decisions for the operator, then their fixes (small each)
 
-Each needs a choice before code. They are step 39 of `next.md`, worded so that the
+Each needs a choice before code. They are step 11 of `next.md`, worded so that the
 operator can answer without the code:
 
 - **Push from a thread with no worktree (item 5).** Refuse to push or ship such a
@@ -91,15 +91,15 @@ operator can answer without the code:
 - **A slow agent start (item 8).** How long Claude Code and Codex take to be ready, from
   step 3's runs. If any takes more than a few seconds, move the wait out of the thread's
   process, so that reads answer while it starts, and close a session that is given up on.
-- **A split escape key (item 9).** Whether it happens over SSH, from step 28 or the VM in
-  step 10. If it does, wait a short time for the rest of a sequence before reading `esc`.
+- **A split escape key (item 9).** Whether it happens over SSH, from step 30 or the VM in
+  step 12. If it does, wait a short time for the rest of a sequence before reading `esc`.
 
 ### Phase 4: correct four plans (small, documents only)
 
 A dated section, *Corrections from the review, 2026-12-03*, in each plan, keeping its
 text and saying what the issue found:
 
-- `delegated-authority.md` and step 20 of `next.md`: what a secret in the data
+- `delegated-authority.md` and step 22 of `next.md`: what a secret in the data
   directory stops and what it does not (item 10). The wording of the step's exit test
   is the operator's.
 - `decision-records.md`: the three slots of item 11, and Phase 1's restart test, which
@@ -112,7 +112,7 @@ And without a section: the README's list of agents (item 13).
 ## Not in scope
 
 - What the agent may do as the operator's user, beyond what the items show. That is the
-  adversarial-boundaries plan, step 30.
+  adversarial-boundaries plan, step 32.
 - The lock file for `core/`, which step 6 already has.
 
 ## Findings

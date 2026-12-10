@@ -99,7 +99,7 @@ is named.
 6. History survives a restart: the timeline is saved at most 400 ms after a change, and
    when the thread's process ends. Not established: whether that last save runs when a
    thread is deleted or the daemon stops
-   ([the issue](../issues/2026-11-27-thread-server-terminate.md), step 29 of `next.md`).
+   ([the issue](../issues/2026-11-27-thread-server-terminate.md), step 31 of `next.md`).
 7. Every stored file keeps loading in later versions. This is a rule the code is held to
    (`AGENTS.md`), not something the code checks.
 8. After a restart nothing is left waiting on a session that is gone. Known gaps: a

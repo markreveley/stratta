@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-12-04
+updated: 2026-12-10
 ---
 
 # Next
@@ -69,7 +69,7 @@ updated: 2026-12-04
      can be started on the first thread's branch has not been checked; if it cannot,
      the second thread reads the diff from `stratta diff`.
    - Group 3 of `tasks.md`: each finding settled, the gate, the push, CI's run read.
-   No agent answers a request, so the hole in step 16 is not in play.
+   No agent answers a request, so the hole in step 18 is not in play.
    This run carries the whole method, thin ([ARCHITECTURE D10](md/governance/ARCHITECTURE.md#d10-the-whole-method-runs-once-thin-on-the-first-change-before-mjolnir)).
    Before it starts, the operator agrees a done state for each link, which the drafting
    agent proposes: the decision behind the change, written down where the operator
@@ -98,11 +98,11 @@ updated: 2026-12-04
    shrinks to something readable; whether the coverage reports a rule that never fired;
    how long 100 sequences take against a real Harness session. Write the answers as a new
    analysis, and say yes or no. "No, use StreamData with the spike's pattern" is a
-   possible answer. It also settles step 29. The operator placed it first among the steps on verification. A figure to
+   possible answer. It also settles step 31. The operator placed it first among the steps on verification. A figure to
    compare it with: of 81 bugs seeded into the timeline, the spike's generated tests
    catch 37 and a replay of a Quint model catches 47
    (the architecture proposal (`stratta-spec-and-verification-architecture`),
-   section 4.5). Step 36 bears on what that replay compares.
+   section 4.5). Step 38 bears on what that replay compares.
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations).
 6. **(agent; need)** What is left of Phase 1 of
    [`md/plans/2026-11-28-adopt-propertydamage-method/adopt-propertydamage-method.md`](md/plans/2026-11-28-adopt-propertydamage-method/adopt-propertydamage-method.md),
@@ -120,7 +120,7 @@ updated: 2026-12-04
    failing-first test of its fix
    ([ARCHITECTURE D4](md/governance/ARCHITECTURE.md#d4-generated-tests-streamdata-for-the-pure-modules-propertydamage-tried-on-the-daemon-from-a-pinned-commit)). The lock file and credo change `mix.lock` files, which a cloud session
    cannot write because it cannot run Mix. It can do the rest: push, and read the run.
-   Step 36 bears on the spike's rules: do it before Phase 2.
+   Step 38 bears on the spike's rules: do it before Phase 2.
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
 7. **(operator; need)** Decide what a thread shows for a tool call that never finished.
    the `open-tool-calls` analysis
@@ -145,24 +145,60 @@ updated: 2026-12-04
    CI exists now and does not block: a push to `main` lands, and the run reports a
    minute later.
    Read first, in the tutorial: [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
-10. **(agent; exploration)** Phase 1 of
+10. **(agent; need)** Phase 1 of
+    [`md/plans/2026-12-03-review-fixes/review-fixes.md`](md/plans/2026-12-03-review-fixes/review-fixes.md):
+    six fixes from an adversarial review, each with its failing test first. A stopped
+    thread ends its session and saves, which does step 31; a restarted thread resumes the
+    agent's conversation; `thread.approve` refuses a decision that is not `approve` or
+    `deny` (today `"reject"` approves); threads created at once get their own slots; agent
+    text is cleaned on every path the terminal draws; the data directory is private and
+    the development app checks origin. All but the origin check were run against the demo
+    agent at `3c752b5` ([the issue](md/issues/2026-12-03-adversarial-review.md)). Needs
+    nothing. The plan's Phase 2 is four choices for the operator, step 11; Phase 3 waits on steps 3 and 30; Phase 4 corrects four plans.
+    Best done before step 15, which reads the stored timeline and the session that the
+    first two fixes change; after step 4 if possible, so that the third fix sits beside
+    that change's check.
+    Read first, in the tutorial: [Links, monitors and letting it crash](md/docs/tutorial/source/tutorial.md#7-links-monitors-and-letting-it-crash); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
+11. **(operator; need)** Four choices from the review-fixes plan's Phase 2, each for a
+    defect that was run and seen ([the issue](md/issues/2026-12-03-adversarial-review.md),
+    items 5, 6 and 9). Each fix waits on your answer:
+    - **Push and ship from a thread that works in the project folder itself**, with no
+      worktree of its own. Today it commits every change in the folder, yours included,
+      and pushes to whatever branch the folder was on when the thread was made. Refuse
+      push and ship for such a thread; push the branch the folder is on now; or commit
+      only the files the agent changed.
+    - **Removing a project whose threads have uncommitted work.** Today the work is
+      deleted, though the app says no files are deleted. Refuse while work is uncommitted;
+      ask, listing the files; or keep the folders and only take the project out of the
+      list.
+    - **`y` and `n` in `stratta attach`.** Today one key answers a request whenever the
+      box you type in is empty, so a request that arrives as you start a word with `y`
+      or `n` is answered unread. Keep it; ask for a second key; or ignore the key for a
+      moment after a request appears.
+    - **A request nobody answers.** Today it is denied after ten minutes and shown as if
+      you had denied it. Keep ten minutes and show it as timed out; another limit; or no
+      limit. This bears on what waiting time means, the open question in
+      [the waiting-time issue](md/issues/2026-11-30-waiting-time-and-what-is-measured.md).
+    Step 10 needs none of these.
+    Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
+12. **(agent; exploration)** Phase 1 of
    [`md/plans/2026-12-02-stratta-in-a-mjolnir-vm/stratta-in-a-mjolnir-vm.md`](md/plans/2026-12-02-stratta-in-a-mjolnir-vm/stratta-in-a-mjolnir-vm.md):
    build a Mjolnir VM that runs all of Stratta, test it with the demo agent, and save it
    as a snapshot. Read the plan's *What you need* and *Safety rules* first. Its Phase 1
    gives the order and most of the commands; none has been run. Ask the operator for a yes
    before starting the first VM, because the server is shared. Save the snapshot before
    any login. Needs a session on the operator's Mac, where `mj` is signed in. Done when a
-   second VM, started from the snapshot, runs a demo thread. Step 11 needs this. Needs
+   second VM, started from the snapshot, runs a demo thread. Step 13 needs this. Needs
    step 4: Mjolnir comes after the method's first run ([ARCHITECTURE D10](md/governance/ARCHITECTURE.md#d10-the-whole-method-runs-once-thin-on-the-first-change-before-mjolnir)). It also
    gives a machine with the versions Stratta requires.
    Read first, in the tutorial: [Files, shells, hosts and environments](md/docs/tutorial/source/tutorial.md#35-files-shells-hosts-and-environments).
-11. **(operator; exploration)** Phase 2 of the same plan: start a VM from the snapshot,
+13. **(operator; exploration)** Phase 2 of the same plan: start a VM from the snapshot,
    sign in to Claude inside it, open the app through an SSH tunnel and do one real task.
    The plan gives the commands. Write what happened in its Findings, then say which comes
    next: go on to its Phase 3 (a thread in a VM with one command), change something, or
-   stop. Needs step 10.
+   stop. Needs step 12.
    Read first, in the tutorial: [Files, shells, hosts and environments](md/docs/tutorial/source/tutorial.md#35-files-shells-hosts-and-environments).
-12. **(agent, blocked on operator; experiment)** Phase 0 of
+14. **(agent, blocked on operator; experiment)** Phase 0 of
    [`md/plans/2026-11-25-pane-threads-via-hooks/pane-threads-via-hooks.md`](md/plans/2026-11-25-pane-threads-via-hooks/pane-threads-via-hooks.md): the spike that
    answers whether Claude Code still shows its own permission dialog while a
    `PermissionRequest` hook holds the request, and the six smaller questions listed
@@ -175,9 +211,9 @@ updated: 2026-12-04
    questions and judged against a page. The
    spike's reading and building need nothing and can start at once; only the look at
    pixels in a real pane needs the operator's terminal. Its finding should be in before
-   step 18 if possible, because it bears on what views are made of. Second because a pane thread is how an agent's own interface becomes a
-   pane, and its answer is go or no-go for step 19. Nothing below waits for it except
-   step 19.
+   step 20 if possible, because it bears on what views are made of. Second because a pane thread is how an agent's own interface becomes a
+   pane, and its answer is go or no-go for step 21. Nothing below waits for it except
+   step 21.
    In the same sitting, on the operator's host terminal, Phase 0 of the composed-surfaces
    plan, which has no code: how Rex shows a thread's status while `stratta attach` or
    `stratta watch` is open, including whether the per-thread records from the dashboard
@@ -186,31 +222,31 @@ updated: 2026-12-04
    thread page streams and whether the diff panel draws. Write what you saw into that
    plan's Findings.
    Read first, in the tutorial: [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals); [ACP: what an agent speaks in protocol mode](md/docs/tutorial/source/tutorial.md#18-acp-what-an-agent-speaks-in-protocol-mode); [Hooks: the agent's own interface, reporting in](md/docs/tutorial/source/tutorial.md#19-hooks-the-agents-own-interface-reporting-in).
-13. **(agent; need)** Phases 0 to 2 of [`md/plans/2026-11-25-decision-records/decision-records.md`](md/plans/2026-11-25-decision-records/decision-records.md):
+15. **(agent; need)** Phases 0 to 2 of [`md/plans/2026-11-25-decision-records/decision-records.md`](md/plans/2026-11-25-decision-records/decision-records.md):
    the hand-written record from a recorded thread that decides whether the evidence slot is
    derivable, and whether an evidence id points at a timeline item or at an entry in a
    file of events ([`md/plans/2026-11-26-event-log/event-log.md`](md/plans/2026-11-26-event-log/event-log.md), Phases 2 to 4), then
    `Stratta.Decision`, its store, both times and `stratta decisions`, then
    the evidence — the ids of the timeline events between the start of the turn and the
-   request. The root of the graph: steps 14, 15, 19, 20, 22 and 24 all read this record, and
-   Phase 2 in particular is where step 24's claims get their grounds, so it is not
+   request. The root of the graph: steps 16, 17, 21, 22, 24 and 26 all read this record, and
+   Phase 2 in particular is where step 26's claims get their grounds, so it is not
    optional to that track. Worth having alone, because "why was `2a` approved, and how
    long did it wait?" cannot be answered today.
    Open against this plan: [waiting time cannot tell deciding from being away](md/issues/2026-11-30-waiting-time-and-what-is-measured.md). Read it before starting.
    Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [A decision as a record](md/docs/tutorial/source/tutorial.md#26-a-decision-as-a-record).
-14. **(agent; need)** Phases 1 and 2 of
+16. **(agent; need)** Phases 1 and 2 of
    [`md/plans/2026-11-25-decision-telemetry/decision-telemetry.md`](md/plans/2026-11-25-decision-telemetry/decision-telemetry.md): threads, turns and tool
    calls as OpenTelemetry spans with the OTLP exporter off by default, then the decision
    span and waiting time split into the agent's part and the operator's. Phase 1 needs
-   nothing; Phase 2 needs step 13. Small, and it is what makes step 13 pay immediately. It
-   is also the data the first graphical view in step 26 is most likely to draw.
+   nothing; Phase 2 needs step 15. Small, and it is what makes step 15 pay immediately. It
+   is also the data the first graphical view in step 28 is most likely to draw.
    Open against this plan: [waiting time cannot tell deciding from being away, and no plan says what the measures are for](md/issues/2026-11-30-waiting-time-and-what-is-measured.md). The operator decides what the measures are for before Phase 2.
-   Step 37 asks whether these spans name the function that handled them. Best decided before Phase 1.
+   Step 39 asks whether these spans name the function that handled them. Best decided before Phase 1.
     Read first, in the tutorial: [Traces and measures](md/docs/tutorial/source/tutorial.md#27-traces-and-measures).
-15. **(agent; exploration)** Phase 0 then Phase 1 of
+17. **(agent; exploration)** Phase 0 then Phase 1 of
    [`md/plans/2026-11-25-policy-as-actions/policy-as-actions.md`](md/plans/2026-11-25-policy-as-actions/policy-as-actions.md): the go/no-go on taking
    `jido` as a dependency, then the rule set, the three shipped rules, and every automatic
-   answer naming the rule that fired. Phase 0 needs nothing; Phase 1 needs step 13, so that
+   answer naming the rule that fired. Phase 0 needs nothing; Phase 1 needs step 15, so that
    an automatic answer is recorded with its rule. This is the README's first next step and
    it supersedes Phase 3 of the pane-threads plan. Phase 2 (the same rules as Jido actions
    and a skill) only if Phase 0 says yes; Phase 3 ("always allow this", which appends a rule
@@ -227,66 +263,66 @@ updated: 2026-12-04
    `Stratta.API`, run under `Jido.Durable` with the file adapter. Its finding goes into
    that plan and does not bear on the go/no-go.
     Read first, in the tutorial: [Jido in one section: values, signals and turns](md/docs/tutorial/source/tutorial.md#22-jido-in-one-section-values-signals-and-turns); [Plugins, which the plans call skills](md/docs/tutorial/source/tutorial.md#23-plugins-which-the-plans-call-skills); [Who owns the session: Route A and Route B](md/docs/tutorial/source/tutorial.md#24-who-owns-the-session-route-a-and-route-b); [Flows, waits and a blackboard: the rest of Jido](md/docs/tutorial/source/tutorial.md#25-flows-waits-and-a-blackboard-the-rest-of-jido); [Policy: rules that answer](md/docs/tutorial/source/tutorial.md#28-policy-rules-that-answer); [Two graphs: what a thread leaves behind, and work across threads](md/docs/tutorial/source/tutorial.md#34-two-graphs-what-a-thread-leaves-behind-and-work-across-threads).
-16. **(agent; need)** Phase 0 of
+18. **(agent; need)** Phase 0 of
    [`md/plans/2026-11-25-delegated-authority/delegated-authority.md`](md/plans/2026-11-25-delegated-authority/delegated-authority.md): reproduce, as a test,
    an agent-run shell command approving another thread's pending request. With it, Phase 3
    of the composed-surfaces plan: the same answer given through the app, which has no
    login, by a process that is not the operator's browser. Needs nothing. Both belong in
-   the suite before step 20 claims to have closed them.
+   the suite before step 22 claims to have closed them.
     Read first, in the tutorial: [The control socket](md/docs/tutorial/source/tutorial.md#15-the-control-socket); [Authority: from reaching the socket to holding a grant](md/docs/tutorial/source/tutorial.md#29-authority-from-reaching-the-socket-to-holding-a-grant).
-17. **(agent; exploration)** Phase 0 of [`md/plans/2026-11-25-code-mode-orchestrator/code-mode-orchestrator.md`](md/plans/2026-11-25-code-mode-orchestrator/code-mode-orchestrator.md):
+19. **(agent; exploration)** Phase 0 of [`md/plans/2026-11-25-code-mode-orchestrator/code-mode-orchestrator.md`](md/plans/2026-11-25-code-mode-orchestrator/code-mode-orchestrator.md):
    describe every `Stratta.API` operation (arguments, result, one line, read-only or not),
    add `stratta ops`, and a test that fails when an operation has no spec. Then Phase 2 of
    the composed-surfaces plan: `md/docs/socket-protocol.md`, a protocol version in `ping`,
    and a client in a second language that lists threads and follows one. Needs nothing.
    The specs are most of the protocol document, which is why the two sit together; step
-   24 needs the protocol, and so does anything remote.
-   Step 37 bears on this step: its analysis lists the operations and their callers from
+   26 needs the protocol, and so does anything remote.
+   Step 39 bears on this step: its analysis lists the operations and their callers from
    the source by rule, and found things the specs and the protocol document will meet.
     Read first, in the tutorial: [The control socket](md/docs/tutorial/source/tutorial.md#15-the-control-socket); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [One registry, three renderers](md/docs/tutorial/source/tutorial.md#31-one-registry-three-renderers).
-18. **(agent; exploration)** Phase 1 of the composed-surfaces plan: the app taken apart. A page layout
+20. **(agent; exploration)** Phase 1 of the composed-surfaces plan: the app taken apart. A page layout
    with nothing around it and the first three views cut out of the app as shared
    components (`timeline`, `diff`, `requests`), with the whole-app page rebuilt on them
    and its tests unchanged. `stratta open --view NAME`, `STRATTA_VIEW` and `STRATTA_URL`
    for the opener, `app.url`, and `stratta views`, the list an agent reads to learn what
    it can put in front of the operator. Two example openers, and one example status hook
    that opens a diff view while a thread waits and closes it when the thread resumes.
-   Needs nothing; after step 17 so that the new operations arrive with specs. From here
+   Needs nothing; after step 19 so that the new operations arrive with specs. From here
    on, a step that adds something to look at adds it as a view: the decisions list
-   (step 13, added here if it has landed), the grants that are live (step 20), the claims
-   of a thread (step 24).
+   (step 15, added here if it has landed), the grants that are live (step 22), the claims
+   of a thread (step 26).
     Read first, in the tutorial: [PubSub: topics and subscribers](md/docs/tutorial/source/tutorial.md#13-pubsub-topics-and-subscribers); [Snapshots, and pushing no faster than a client reads](md/docs/tutorial/source/tutorial.md#14-snapshots-and-pushing-no-faster-than-a-client-reads); [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
-19. **(agent; experiment)** Phase 1 of the pane-threads plan: requests only (`stratta run`,
+21. **(agent; experiment)** Phase 1 of the pane-threads plan: requests only (`stratta run`,
    `stratta hook`, `Stratta.PaneThread`), including the check that stops an agent from
-   approving its own requests. Needs step 12's findings. Then Phase 3 of the
+   approving its own requests. Needs step 14's findings. Then Phase 3 of the
    decision-records plan, so that a request raised through a hook produces the same record
-   as a headless one and there is only ever one record type; that half needs step 13.
+   as a headless one and there is only ever one record type; that half needs step 15.
     Read first, in the tutorial: [Hooks: the agent's own interface, reporting in](md/docs/tutorial/source/tutorial.md#19-hooks-the-agents-own-interface-reporting-in); [Behaviours: a contract a module signs](md/docs/tutorial/source/tutorial.md#21-behaviours-a-contract-a-module-signs).
-20. **(agent; need)** Phase 1 of the delegated-authority plan: the behaviour, the unforgeable
+22. **(agent; need)** Phase 1 of the delegated-authority plan: the behaviour, the unforgeable
     local grant, a grant on every answering path, the grant id in the decision record, and
-    step 16's two reproductions now refused. Needs steps 13 and 16. After step 19 where
+    step 18's two reproductions now refused. Needs steps 15 and 18. After step 21 where
     possible, so that the hook's path is one of the answering paths it covers from the
     start.
     Read first, in the tutorial: [Behaviours: a contract a module signs](md/docs/tutorial/source/tutorial.md#21-behaviours-a-contract-a-module-signs); [Authority: from reaching the socket to holding a grant](md/docs/tutorial/source/tutorial.md#29-authority-from-reaching-the-socket-to-holding-a-grant).
-21. **(agent; need)** The terminal client as a place to work. Phases 1 and 2 of
+23. **(agent; need)** The terminal client as a place to work. Phases 1 and 2 of
     [`md/plans/2026-11-25-slash-commands/slash-commands.md`](md/plans/2026-11-25-slash-commands/slash-commands.md): keep the list of slash commands
     an agent advertises, add `stratta commands`, and suggest them in the viewer's
     composer. Then [`md/plans/2026-11-25-terminal-hyperlinks/terminal-hyperlinks.md`](md/plans/2026-11-25-terminal-hyperlinks/terminal-hyperlinks.md): one
     OSC 8 link primitive in `Stratta.TUI.Render`, then the links Stratta generates itself
-    (PR URLs, diff file paths, and a thread's page in the app through step 18's
+    (PR URLs, diff file paths, and a thread's page in the app through step 20's
     `app.url`); the width-accounting tests in Phase 1 are the part that matters. Then
     [`md/plans/2026-11-25-composer-editing/composer-editing.md`](md/plans/2026-11-25-composer-editing/composer-editing.md): a wrapped, cursor-editable
     composer in the viewer, replacing the append-only single line. The first two need
     nothing; the third follows the first, because both want the composer's arrow keys and
     the second one in should follow the first one's precedence rule.
     Read first, in the tutorial: [ACP: what an agent speaks in protocol mode](md/docs/tutorial/source/tutorial.md#18-acp-what-an-agent-speaks-in-protocol-mode); [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
-22. **(agent; exploration)** Phase 1 of the choice-requests plan: a request carries a kind and a list
-    of options, an answer names one, and the decision record carries them. Needs step 13,
-    and reads step 12's findings on what real agents send if they exist by then. Phase 2
-    (references: pointing at a hunk, a file or a region from a view) needs step 18 and
+24. **(agent; exploration)** Phase 1 of the choice-requests plan: a request carries a kind and a list
+    of options, an answer names one, and the decision record carries them. Needs step 15,
+    and reads step 14's findings on what real agents send if they exist by then. Phase 2
+    (references: pointing at a hunk, a file or a region from a view) needs step 20 and
     follows whenever it is wanted.
     Read first, in the tutorial: [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [A decision as a record](md/docs/tutorial/source/tutorial.md#26-a-decision-as-a-record).
-23. **(agent; need)** Phase 1 of [`md/plans/2026-11-25-behaviour-shaped-ui/behaviour-shaped-ui.md`](md/plans/2026-11-25-behaviour-shaped-ui/behaviour-shaped-ui.md):
+25. **(agent; need)** Phase 1 of [`md/plans/2026-11-25-behaviour-shaped-ui/behaviour-shaped-ui.md`](md/plans/2026-11-25-behaviour-shaped-ui/behaviour-shaped-ui.md):
     a parent thread id on the thread record, threads nested in the dashboard, and the
     status rolled up from children. Needs nothing. The
     whole-app page's sidebar gets the same nesting from the shared component. The parent
@@ -294,48 +330,48 @@ updated: 2026-12-04
     ([`md/plans/2026-11-26-graphs/graphs.md`](md/plans/2026-11-26-graphs/graphs.md), Design 4). Whether it should come sooner than
     its number is the operator's to decide.
     Read first, in the tutorial: [One registry, three renderers](md/docs/tutorial/source/tutorial.md#31-one-registry-three-renderers); [Two graphs: what a thread leaves behind, and work across threads](md/docs/tutorial/source/tutorial.md#34-two-graphs-what-a-thread-leaves-behind-and-work-across-threads).
-24. **(agent; experiment)** Phase 0 of [`md/plans/2026-11-25-claim-graph/claim-graph.md`](md/plans/2026-11-25-claim-graph/claim-graph.md): generate claim
+26. **(agent; experiment)** Phase 0 of [`md/plans/2026-11-25-claim-graph/claim-graph.md`](md/plans/2026-11-25-claim-graph/claim-graph.md): generate claim
     nodes from two or three real threads with structure only and no sentence from any model,
     and check them against artifact-dag's node format and its validator.
-    Needs step 13. If the structure alone turns out to be of little interest, that is worth
+    Needs step 15. If the structure alone turns out to be of little interest, that is worth
     knowing before going on, and the operator decides what follows. Then Phases 1 to 3:
     thread-local claims, ancestry, the claims view, and promotion one claim at a time.
     Read first, in the tutorial: [A decision as a record](md/docs/tutorial/source/tutorial.md#26-a-decision-as-a-record); [Claims, and context as a recorded query](md/docs/tutorial/source/tutorial.md#33-claims-and-context-as-a-recorded-query).
-25. **(agent; experiment)** Phases 1 to 3 of
+27. **(agent; experiment)** Phases 1 to 3 of
     [`md/plans/2026-11-25-context-queries/context-queries.md`](md/plans/2026-11-25-context-queries/context-queries.md): record what today's hand-off
     seed carries, then build a seed from claims under a size budget with the query
     recorded, then run the comparison through the evals harness in artifact-dag.
-    Phase 1 needs nothing; Phases 2 and 3 need step 24. The question it asks: does a hand-off seeded with
+    Phase 1 needs nothing; Phases 2 and 3 need step 26. The question it asks: does a hand-off seeded with
     claims do better than one seeded with the transcript at equal size? Write up what is
     found, whichever way it goes. Beside it, as an experiment and
     not a feature, [`md/plans/2026-11-26-per-request-context/per-request-context.md`](md/plans/2026-11-26-per-request-context/per-request-context.md): a
     fresh run of the agent for each request, started from text Stratta assembles and
     records. Its Phase 1 (the mode and the assembler, against the demo agent) needs
-    nothing; Phase 0 belongs to step 12's session on a machine with the agents installed;
+    nothing; Phase 0 belongs to step 14's session on a machine with the agents installed;
     Phase 2 tries it against a session on real work; Phase 3 shares this step's
     claims arm. What follows from it, including whether Stratta should ever own an
     agent's loop, is the operator's to decide from what is found.
     Read first, in the tutorial: [Claims, and context as a recorded query](md/docs/tutorial/source/tutorial.md#33-claims-and-context-as-a-recorded-query).
-26. **(agent; exploration)** Phase 4 of the composed-surfaces plan: the first new view, `timing`,
+28. **(agent; exploration)** Phase 4 of the composed-surfaces plan: the first new view, `timing`,
     waiting time per request split into the agent's part and the operator's, as a page.
-    Needs steps 14 and 18. Note every change it needed outside its own module. Then Phase 3 of the choice-requests plan (a view that draws a
-    request's options and sends back the one picked), which needs step 22.
+    Needs steps 16 and 20. Note every change it needed outside its own module. Then Phase 3 of the choice-requests plan (a view that draws a
+    request's options and sends back the one picked), which needs step 24.
     Read first, in the tutorial: [PubSub: topics and subscribers](md/docs/tutorial/source/tutorial.md#13-pubsub-topics-and-subscribers); [Traces and measures](md/docs/tutorial/source/tutorial.md#27-traces-and-measures).
-27. **(agent; exploration)** Phase 2 of the delegated-authority plan, for views: grants that name
+29. **(agent; exploration)** Phase 2 of the delegated-authority plan, for views: grants that name
     what they may answer (tools, thread, folder, expiry), hand-down that can only weaken,
     and each view holding a grant cut to its job, as the composed-surfaces plan's Design
     7 says. Most views can look; `requests` can answer; a view opened by an agent can
-    only look. `stratta grants` lists views among the holders. Needs steps 18 and 20 and
+    only look. `stratta grants` lists views among the holders. Needs steps 20 and 22 and
     can start as soon as both have landed. Whether it should come sooner than its
     number is the operator's to decide.
     Read first, in the tutorial: [Authority: from reaching the socket to holding a grant](md/docs/tutorial/source/tutorial.md#29-authority-from-reaching-the-socket-to-holding-a-grant).
-28. **(agent, blocked on operator; exploration)** Phase 0 of
+30. **(agent, blocked on operator; exploration)** Phase 0 of
     [`md/plans/2026-11-25-remote-access/remote-access.md`](md/plans/2026-11-25-remote-access/remote-access.md), the terminal half: the client
     against a socket forwarded over SSH, and a view page reached through a forwarded
     port, which are the two paths the app-first plan's Design 8 names as never tried.
-    Needs two machines; the VM from step 10 can be the second.
+    Needs two machines; the VM from step 12 can be the second.
     Read first, in the tutorial: [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Files, shells, hosts and environments](md/docs/tutorial/source/tutorial.md#35-files-shells-hosts-and-environments).
-29. **(agent; need)** Test whether `Stratta.ThreadServer.terminate/2` runs when it is needed. It
+31. **(agent; need)** Test whether `Stratta.ThreadServer.terminate/2` runs when it is needed. It
     saves the timeline and closes the agent's session, but the process does not trap exits,
     and both `Threads.delete_thread/1` and a daemon shutdown stop it through its supervisor.
     By OTP's rule a GenServer that does not trap exits is then killed without `terminate/2`
@@ -348,20 +384,20 @@ updated: 2026-12-04
     route, events written as they arrive, and the tests are worth having either way. The
     finding is filed in
     [`md/issues/2026-11-27-thread-server-terminate.md`](md/issues/2026-11-27-thread-server-terminate.md).
-    Both cases were run at `3c752b5` and both fail; step 38 does this step.
+    Both cases were run at `3c752b5` and both fail; step 10 does this step.
     Read first, in the tutorial: [Links, monitors and letting it crash](md/docs/tutorial/source/tutorial.md#7-links-monitors-and-letting-it-crash).
-30. **(operator; experiment)** Decide whether
+32. **(operator; experiment)** Decide whether
     [`md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md`](md/plans/2026-11-26-adversarial-boundaries/adversarial-boundaries.md) enters this list,
     and where. It tests your working assumption that agents are adversarial, and
     the analysis (`stratta-habitat-and-stratta`) is its background. The options: leave it
     out; add only its Phase 0, a scripted agent that misbehaves on purpose and tests that
-    record which boundaries hold, with no fixes, which needs nothing and shares step 16's
+    record which boundaries hold, with no fixes, which needs nothing and shares step 18's
     two reproductions; or add it together with Phase 0 of the thread-environments plan,
     because the analysis argues that most boundaries need a thread to run somewhere the
     daemon does not. It is numbered last so that no other step's number changes. Nothing
     waits on it.
     Read first, in the tutorial: [Authority: from reaching the socket to holding a grant](md/docs/tutorial/source/tutorial.md#29-authority-from-reaching-the-socket-to-holding-a-grant).
-31. **(operator; need)** Decide whether the design commitments become a governing
+33. **(operator; need)** Decide whether the design commitments become a governing
     document. They are in
     [`md/docs/design-commitments.md`](md/docs/design-commitments.md), unchanged.
     repo-template puts a rule the repo lives by in `md/governance/`, which holds only
@@ -370,7 +406,7 @@ updated: 2026-12-04
     plans that cite them; or split them, since commitments 1 and 2 read as design and 3
     and 4 as rules. Numbered last so that no other step's number changes. Nothing waits
     on it.
-32. **(agent, blocked on operator; need)** Run the tutorial's labs and its restart check on
+34. **(agent, blocked on operator; need)** Run the tutorial's labs and its restart check on
     the versions Stratta requires: `sh md/docs/tutorial/scripts/run_labs.sh` and
     `sh md/docs/tutorial/scripts/check_timeline_ids.sh`, and commit the new transcripts.
     Both have only run on Elixir 1.14.0 with Erlang/OTP 25. Watch for new compiler
@@ -378,7 +414,7 @@ updated: 2026-12-04
     times: one early run did not report a clean pass and its output was lost, and 200
     later runs never repeated it. Numbered after the others so that no step's number
     changes.
-33. **(agent; need)** The tutorial's open items, most useful first. Each says what was not
+35. **(agent; need)** The tutorial's open items, most useful first. Each says what was not
     done.
     - Part 8 describes the gate and CI and nothing else of the method Stratta is now
       built by. It wants a section on what a spec is when the timeline's spec exists, one
@@ -395,15 +431,15 @@ updated: 2026-12-04
       prompt-turn and tool-call pages for version 1 directly.
     - The hooks reference was read to the first 100,000 of about 283,000 characters.
       The fields of a permission request and the name of the "do not ask again" key were
-      not reached. Confirm them when step 12's spike runs.
-    - Sections 22 to 25 describe Jido at `14424fe`, a beta. Re-check them when step 15
+      not reached. Confirm them when step 14's spike runs.
+    - Sections 22 to 25 describe Jido at `14424fe`, a beta. Re-check them when step 17
       builds against Jido, and put the findings of that step's durable-flow spike into
       sections 25 and 34.
     - There is no lab for sections 22 to 25. A useful one: the three shipped rules as
       actions in one agent, with Lab 7's policy tests passing against it unchanged.
     - The seven diagrams scroll sideways on a narrow screen, and section 34 has no
       picture of its two graphs.
-34. **(operator; exploration)** Decide whether Stratta gets a model layer, and in which
+36. **(operator; exploration)** Decide whether Stratta gets a model layer, and in which
     tool.
     the `spec-and-verification-architecture` analysis
     proposes four layers: requirements in OpenSpec, as decided; a model in Quint for a
@@ -416,7 +452,7 @@ updated: 2026-12-04
     be compared with. Numbered after the others so that no step's number changes. Nothing
     waits on it.
     Read first, in the tutorial: [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
-35. **(operator; exploration)** Decide who accepts a change to a requirement. Section 5.2
+37. **(operator; exploration)** Decide who accepts a change to a requirement. Section 5.2
     of the same analysis gives four choices: nobody, as now; the operator, for a change
     under `openspec/specs/` only, which the analysis recommends; the operator, for every
     change, as in beatcode-lean; or nobody, with CI listing each requirement changed
@@ -424,7 +460,7 @@ updated: 2026-12-04
     to `main`, or a new check. Best decided together with step 9, the second reader.
     Nothing waits on it.
     Read first, in the tutorial: [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
-36. **(agent; need)** Check the audit of the proposal review, and do the work it leaves.
+38. **(agent; need)** Check the audit of the proposal review, and do the work it leaves.
     The audit is in the archive repo, listed under stratta in its root `MANIFEST.md`
     (the `stratta-beatcode-proposal-review-audit` output folder). It found the review's main
     findings mostly right, with a handful of factual errors and some things missed, and
@@ -454,10 +490,10 @@ updated: 2026-12-04
       whether the shared comparison page's acceptance sentence is wrong as a whole or only
       in its second clause), and whether the review keeps the file name `review.md`, which
       the archive gives its weekly reviews.
-    Best done before step 6's Phase 2 and before steps 34 and 35 are decided, since it
+    Best done before step 6's Phase 2 and before steps 36 and 37 are decided, since it
     bears on all three. Numbered after the others so that no step's number changes.
     Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [A pure core inside a process shell](md/docs/tutorial/source/tutorial.md#11-a-pure-core-inside-a-process-shell); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
-37. **(operator; exploration)** Decide whether Stratta gets a graph of its own code, and
+39. **(operator; exploration)** Decide whether Stratta gets a graph of its own code, and
     what for. The `code-graph-stratta-beatcode-lean` analysis, in the archive repo and
     listed under stratta in its root `MANIFEST.md`, ran the tools on the three apps and
     sets out the choices in its sections 5 and 7. Nothing in use has called for this.
@@ -469,55 +505,19 @@ updated: 2026-12-04
       compiler resolves and none of the 70 connections that are not calls); the
       compiler's calls, through Fathom or a small tracer; or Stratta's own connections
       as well (named operations, GenServer messages, PubSub topics), with checks. The
-      last can ride on step 17, which already needs the list of operations.
-    - Whether the spans of step 14 carry the name of the function that handled them, so
+      last can ride on step 19, which already needs the list of operations.
+    - Whether the spans of step 16 carry the name of the function that handled them, so
       that a trace points into the code.
     - Whether any check made from this joins the gate, or runs beside it and reports.
     The analysis also found four things in this repo that no issue records, in its
     section 8. Say whether an agent should check each against the code and file it in
     `md/issues/`: a cloud session ran Mix and all three suites from git checkouts, which
     step 6 and `state.md` say it cannot; the app reaches the core by direct calls and no
-    named operation, which bears on step 17's protocol document; `ping` and
+    named operation, which bears on step 19's protocol document; `ping` and
     `thread.draft_pr` have no caller by name; and ctags gives no last line for an Elixir
     function. Numbered after the others so that no step's number changes. Nothing waits
     on it.
     Read first, in the tutorial: [PubSub: topics and subscribers](md/docs/tutorial/source/tutorial.md#13-pubsub-topics-and-subscribers); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Traces and measures](md/docs/tutorial/source/tutorial.md#27-traces-and-measures).
-38. **(agent; need)** Phase 1 of
-    [`md/plans/2026-12-03-review-fixes/review-fixes.md`](md/plans/2026-12-03-review-fixes/review-fixes.md):
-    six fixes from an adversarial review, each with its failing test first. A stopped
-    thread ends its session and saves, which does step 29; a restarted thread resumes the
-    agent's conversation; `thread.approve` refuses a decision that is not `approve` or
-    `deny` (today `"reject"` approves); threads created at once get their own slots; agent
-    text is cleaned on every path the terminal draws; the data directory is private and
-    the development app checks origin. All but the origin check were run against the demo
-    agent at `3c752b5` ([the issue](md/issues/2026-12-03-adversarial-review.md)). Needs
-    nothing. The plan's Phase 2 is four choices for the operator, step 39; Phase 3 waits on steps 3 and 28; Phase 4 corrects four plans.
-    Best done before step 13, which reads the stored timeline and the session that the
-    first two fixes change; after step 4 if possible, so that the third fix sits beside
-    that change's check. Numbered last so that no step's number changes.
-    Read first, in the tutorial: [Links, monitors and letting it crash](md/docs/tutorial/source/tutorial.md#7-links-monitors-and-letting-it-crash); [Events, sequence numbers and what survives a restart](md/docs/tutorial/source/tutorial.md#12-events-sequence-numbers-and-what-survives-a-restart); [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
-39. **(operator; need)** Four choices from the review-fixes plan's Phase 2, each for a
-    defect that was run and seen ([the issue](md/issues/2026-12-03-adversarial-review.md),
-    items 5, 6 and 9). Each fix waits on your answer:
-    - **Push and ship from a thread that works in the project folder itself**, with no
-      worktree of its own. Today it commits every change in the folder, yours included,
-      and pushes to whatever branch the folder was on when the thread was made. Refuse
-      push and ship for such a thread; push the branch the folder is on now; or commit
-      only the files the agent changed.
-    - **Removing a project whose threads have uncommitted work.** Today the work is
-      deleted, though the app says no files are deleted. Refuse while work is uncommitted;
-      ask, listing the files; or keep the folders and only take the project out of the
-      list.
-    - **`y` and `n` in `stratta attach`.** Today one key answers a request whenever the
-      box you type in is empty, so a request that arrives as you start a word with `y`
-      or `n` is answered unread. Keep it; ask for a second key; or ignore the key for a
-      moment after a request appears.
-    - **A request nobody answers.** Today it is denied after ten minutes and shown as if
-      you had denied it. Keep ten minutes and show it as timed out; another limit; or no
-      limit. This bears on what waiting time means, the open question in
-      [the waiting-time issue](md/issues/2026-11-30-waiting-time-and-what-is-measured.md).
-    Step 38 needs none of these. Numbered last so that no step's number changes.
-    Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [Terminals: escape sequences, raw mode and pseudo-terminals](md/docs/tutorial/source/tutorial.md#20-terminals-escape-sequences-raw-mode-and-pseudo-terminals).
 40. **(agent; experiment)** The two parts of
     [`md/plans/2026-12-03-verification-gaps/verification-gaps.md`](md/plans/2026-12-03-verification-gaps/verification-gaps.md)
     that need nothing. That plan covers five things on verification that no other plan or
@@ -528,9 +528,9 @@ updated: 2026-12-04
       report in item 2 is not needed yet.
     - Phase 2, item 1: list every place where two callers can change the same state with
       no single process between them, each marked read or run. Its item 2, the
-      concurrent tests, follows step 38.
-    Phases 3 and 5 are questions for the operator, best decided with steps 35 and 9.
-    Phase 4 needs step 4. Numbered last so that no step's number changes.
+      concurrent tests, follows step 10.
+    Phases 3 and 5 are questions for the operator, best decided with steps 37 and 9.
+    Phase 4 needs step 4.
     Read first, in the tutorial: [Tasks: work that must not block the owner](md/docs/tutorial/source/tutorial.md#10-tasks-work-that-must-not-block-the-owner); [PubSub: topics and subscribers](md/docs/tutorial/source/tutorial.md#13-pubsub-topics-and-subscribers); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
 41. **(operator; exploration)** Decide whether Stratta gets a `md/governance/DOCTRINE.md`
     with one statement: *judgment that a pipeline relies on is kept as checks shown able
@@ -550,7 +550,7 @@ updated: 2026-12-04
     - Phase 3: in group 3 of the first change's `tasks.md`, rerun each finding before it
       is settled, and count what was dropped. Best done before step 4.
     Phase 2, a skill that drives a daemon with the demo agent, needs a session that runs
-    Mix; its control uses step 38. Phases 4 and 6 are questions for the operator, Phase 5
-    waits on step 34, and Phase 7 is a note for the graphs plan's Phase 2. Numbered
+    Mix; its control uses step 10. Phases 4 and 6 are questions for the operator, Phase 5
+    waits on step 36, and Phase 7 is a note for the graphs plan's Phase 2. Numbered
     last so that no step's number changes.
     Read first, in the tutorial: [The life of one permission request](md/docs/tutorial/source/tutorial.md#3-the-life-of-one-permission-request); [The gate, and the machine that runs it](md/docs/tutorial/source/tutorial.md#41-the-gate-and-the-machine-that-runs-it).
