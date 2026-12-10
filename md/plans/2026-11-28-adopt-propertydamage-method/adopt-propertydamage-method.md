@@ -69,7 +69,7 @@ this plan.
 
 ### Phase 2: the timeline's spec
 
-The first spec is not this one: it is one rule about answers, in step 4 of `next.md`
+The first spec is not this one: it is one rule about answers, in step 5 of `next.md`
 ([ARCHITECTURE D9](../../governance/ARCHITECTURE.md#d9-the-first-spec-is-one-rule-about-answers-built-with-stratta-and-read-by-a-second-agent-the-operator-drives)).
 This is the second.
 

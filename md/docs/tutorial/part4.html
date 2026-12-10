@@ -152,7 +152,7 @@ end
 </tr>
 </tbody>
 </table></div>
-<p>The plan says plainly that one unknown decides its design: what the person at the pane <em>sees</em> while a hook is holding a request. If the agent shows its own dialog at the same time and the first answer wins, both places work. If the dialog appears only after the hook returns, holding the request freezes the pane, and a pane thread needs a rule for how long to hold. Step 14 of <code>next.md</code> is the experiment that answers this, and it needs a machine with the agent installed and signed in, which is why it is marked as blocked on the operator.</p>
+<p>The plan says plainly that one unknown decides its design: what the person at the pane <em>sees</em> while a hook is holding a request. If the agent shows its own dialog at the same time and the first answer wins, both places work. If the dialog appears only after the hook returns, holding the request freezes the pane, and a pane thread needs a rule for how long to hold. Step 21 of <code>next.md</code> is the experiment that answers this, and it needs a machine with the agent installed and signed in, which is why it is marked as blocked on the operator.</p>
 <p>Two properties carry over unchanged from headless threads, by design. A pane thread produces the same snapshot shape, so every front end shows it without knowing the difference. And a failing hook must never approve: an error or a timeout yields "no decision".</p>
 <h3 id="s20">20. Terminals: escape sequences, raw mode and pseudo-terminals</h3>
 <p>Three plans are about the terminal client, and one is about putting a terminal inside the app. They need four ideas.</p>

@@ -99,7 +99,7 @@ is named.
 6. History survives a restart: the timeline is saved at most 400 ms after a change, and
    when the thread's process ends. Not established: whether that last save runs when a
    thread is deleted or the daemon stops
-   ([the issue](../issues/2026-11-27-thread-server-terminate.md), step 31 of `next.md`).
+   ([the issue](../issues/2026-11-27-thread-server-terminate.md), step 38 of `next.md`).
 7. Every stored file keeps loading in later versions. This is a rule the code is held to
    (`AGENTS.md`), not something the code checks.
 8. After a restart nothing is left waiting on a session that is gone. Known gaps: a
@@ -159,7 +159,7 @@ the operator accepts it (repo-template R27).
   properties that pass come in at once. Each one that fails comes in as the
   failing-first test of its fix, as Phase 2 of the adopt plan orders, because two of the
   four failing rules wait on the operator's decisions.
-- **The daemon**: PropertyDamage, in step 5 of `next.md`, as a git dependency pinned to
+- **The daemon**: PropertyDamage, in step 6 of `next.md`, as a git dependency pinned to
   its `main` at `7bfa10a8c8ec166eaffed4615f9de08082ddb692`, with the
   `pd-model-interview` skill from the same commit.
   - Not Hex: no Hex release ships the interview skill, and the latest, 0.2.0, is from
@@ -173,7 +173,7 @@ the operator accepts it (repo-template R27).
   is Apache-2.0. For them: PropEr's parallel state machine is the only one of the three
   that runs commands in real concurrent processes. Races between a thread's process, the
   socket and subscribers are tested by neither library chosen here.
-- Superseded if step 5 says no to PropertyDamage.
+- Superseded if step 6 says no to PropertyDamage.
 
 ### D5. What plans, steps and spec changes are for
 
@@ -244,7 +244,7 @@ the operator accepts it (repo-template R27).
   outside tool that has one agent delegate to another, which lost because Stratta
   already runs several agents in threads; and a reviewer in CI, which is still open.
 - This decides the method for this one change. How a second reader sees every change is
-  still step 9 of `next.md`, and this change's report is evidence for it.
+  still step 11 of `next.md`, and this change's report is evidence for it.
 - Proposed in conversation with a drafting agent and decided by the operator.
 
 ### D10. The whole method runs once, thin, on the first change, before Mjolnir
