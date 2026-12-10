@@ -26,6 +26,6 @@ context-queries	Phases 1 to 3 of [`md/plans/2026-11-25-context-queries/context-q
 composed-4	Phase 4 of the composed-surfaces plan: the first new view, `timi
 authority-2	Phase 2 of the delegated-authority plan, for views: grants that
 remote-0	Phase 0 of [`md/plans/2026-11-25-remote-access/remote-access.md`
-terminate-test	Test whether `Stratta.ThreadServer.terminate/2` runs when it is
+terminate-test	*Analysis note, an agent's opinion of this step to weigh when it is reached:*
 adversarial	Decide whether [`md/plans/2026-11-26-adversarial-boundaries/adve
 commitments-governance	Decide whether the design commitments become a governing documen

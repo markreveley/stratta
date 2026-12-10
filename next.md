@@ -371,7 +371,11 @@ updated: 2026-12-10
     port, which are the two paths the app-first plan's Design 8 names as never tried.
     Needs two machines; the VM from step 12 can be the second.
     Read first, in the tutorial: [Stratta.API: a closed set of named operations](md/docs/tutorial/source/tutorial.md#16-strattaapi-a-closed-set-of-named-operations); [Files, shells, hosts and environments](md/docs/tutorial/source/tutorial.md#35-files-shells-hosts-and-environments).
-31. **(agent; need)** Test whether `Stratta.ThreadServer.terminate/2` runs when it is needed. It
+31. **(agent; need)** *Analysis note, an agent's opinion of this step to weigh when it is reached:*
+    *step 10's first fix does this step: its two tests are the ones named here, and that fix
+    traps exits so `terminate/2` runs. Once step 10 is on `main`, this step is done and can be
+    deleted; until then it adds nothing that step 10 does not.*
+    Test whether `Stratta.ThreadServer.terminate/2` runs when it is needed. It
     saves the timeline and closes the agent's session, but the process does not trap exits,
     and both `Threads.delete_thread/1` and a daemon shutdown stop it through its supervisor.
     By OTP's rule a GenServer that does not trap exits is then killed without `terminate/2`
