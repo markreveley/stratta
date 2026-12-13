@@ -1,6 +1,6 @@
 ---
 type: handoff
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 # State
@@ -168,8 +168,8 @@ updated: 2026-12-10
   OpenSpec tool, pins Elixir 1.20.1 on Erlang/OTP 27.3.4, and ships a skill that
   interviews the user and generates a model.
 - Decisions that wait on the operator: steps 9 to 11, each with an analysis written to be
-  decided without the code; steps 39 and 40; and steps 12 and 13, which rest on the
-  architecture proposal.
+  decided without the code; steps 12 and 13, which rest on the architecture proposal;
+  steps 14 and 15; step 17, the review's four choices; and steps 39 and 40.
 - There are five design commitments. The fifth is no comments in the code. The code of
   the three apps has none: 169 comment lines were removed and their text is in
   [`md/docs/code-comments.md`](md/docs/code-comments.md). Its 87 documentation attributes
@@ -310,6 +310,13 @@ are run), which wait on its Phase 0 in step 24 and on the operator.
 - To rebuild the tutorial after editing `md/docs/tutorial/source/`: `pip install markdown`,
   then `python3 scripts/build.py` and `python3 scripts/check_site.py` from its folder.
   Its README lists the other scripts.
+- A step in `next.md` is cited by number in about 25 files (`state.md`, plans, issues,
+  the audit, ARCHITECTURE, the OpenSpec change). Moving a step means renumbering every
+  citation in the same commit. Not every "step N" is a step of `next.md`:
+  `md/docs/app-and-terminal.md`, the delegated-authority plan and the tutorial's Biscuit
+  passage number steps of their own. The tutorial finds a step by its opening words, kept
+  in `md/docs/tutorial/source/steps.txt`, so a change to a step's first words changes
+  that file too; `check_next.py` fails until it matches.
 - OpenSpec is a Node program: `npm install -g @fission-ai/openspec` works in a cloud
   session. Its folder is `openspec/` at the root.
 - Quint is a Node program too: `npm install @informalsystems/quint`. In a cloud session
